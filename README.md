@@ -1,6 +1,6 @@
 # indexless
 
-The beginning of a label. Mostly techno.
+A library of shit I find cool.
 
 ## Contact
 

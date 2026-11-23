@@ -250,7 +250,7 @@
 
   <body>
     <header class="masthead">
-      <a class="back" href="/" title="Home" aria-label="Home">
+      <a class="back" href="/" title="Back to the library" aria-label="Back to the library">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -301,7 +301,8 @@
         Nothing is filed at <span class="code" id="path"></span>.
       </p>
       <p>
-        <a href="/">Back home</a>.
+        <a href="/">Back to the library</a>, or
+        <a href="/?q=" id="search-link">search it</a>.
       </p>
     </main>
 
@@ -338,6 +339,15 @@
 
         var path = location.pathname;
         document.getElementById('path').textContent = path;
+
+        var guess = decodeURIComponent(path)
+          .replace(/\.[a-z0-9]+$/i, '')
+          .split('/').filter(Boolean).pop() || '';
+        guess = guess.replace(/[-_+]+/g, ' ').trim();
+        if (guess) {
+          document.getElementById('search-link').href =
+            '/?q=' + encodeURIComponent(guess);
+        }
       })();
     </script>
   <script>document.querySelectorAll("[data-yr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
