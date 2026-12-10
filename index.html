@@ -11,7 +11,7 @@
     <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#3d150b" />
+    <meta name="theme-color" content="#1e1e1e" />
 
     <meta property="og:title" content="indexless" />
     <meta property="og:description" content="A curated library of technical documents, research papers and cultural artifacts." />
@@ -67,35 +67,35 @@
 
     <style>
       :root {
-        --bg: #2b110a;
-        --text: #f4e8cc;
-        --dim: #d9c29a;
-        --faint: #ad916b;
+        --bg: rgb(30, 30, 30);
+        --text: #ededed;
+        --dim: #9a9a9a;
+        --faint: #717171;
         --rule: #35353300;
-        --rule-solid: rgba(233, 196, 106, 0.22);
-        --accent: #ecc35a;
-        --gold: #e6c065;
-        --header: #ecc35a;
-        --chip-bg: rgba(255, 226, 170, 0.08);
-        --card: rgba(26, 9, 5, 0.52);
-        --card-hover: rgba(26, 9, 5, 0.64);
-        --card-edge: rgba(255, 214, 150, 0.09);
+        --rule-solid: rgba(255, 255, 255, 0.14);
+        --accent: #fff;
+        --ink: #ededed;
+        --header: #fff;
+        --chip-bg: rgba(255, 255, 255, 0.05);
+        --card: rgba(255, 255, 255, 0.035);
+        --card-hover: rgba(255, 255, 255, 0.06);
+        --card-edge: rgba(255, 255, 255, 0.07);
         color-scheme: dark;
       }
 
       :root.light {
-        --bg: #f1e3c9;
-        --text: #2a160c;
-        --dim: #5e4128;
-        --faint: #8a6a4a;
-        --rule-solid: rgba(120, 70, 30, 0.22);
-        --accent: #b5561c;
-        --gold: #9a5a1e;
-        --header: #9a4a16;
-        --chip-bg: rgba(120, 60, 20, 0.07);
-        --card: rgba(255, 248, 234, 0.58);
-        --card-hover: rgba(255, 248, 234, 0.74);
-        --card-edge: rgba(120, 60, 20, 0.1);
+        --bg: #fafafa;
+        --text: #171717;
+        --dim: #5f5f5f;
+        --faint: #8a8a8a;
+        --rule-solid: rgba(0, 0, 0, 0.12);
+        --accent: #000;
+        --ink: #171717;
+        --header: #000;
+        --chip-bg: rgba(0, 0, 0, 0.04);
+        --card: #fff;
+        --card-hover: #fff;
+        --card-edge: rgba(0, 0, 0, 0.08);
         color-scheme: light;
       }
 
@@ -163,7 +163,7 @@
         flex: 1 1 auto;
         min-width: 1.5rem;
         height: 1px;
-        background: var(--gold);
+        background: var(--ink);
         opacity: 0.7;
       }
 
@@ -191,7 +191,7 @@
         min-height: 1.9rem;
         border: 1px solid transparent;
         background: none;
-        color: var(--gold);
+        color: var(--ink);
         border-radius: 999px;
         font: inherit;
         font-size: 0.9rem;
@@ -230,8 +230,7 @@
         width: fit-content;
         max-width: 100%;
         margin: 0;
-        color: var(--gold);
-        text-shadow: 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent);
+        color: var(--ink);
       }
 
       .bio {
@@ -412,7 +411,7 @@
       :root.light .entry {
         box-shadow:
           inset 0 0 0 1px var(--card-edge),
-          0 12px 30px -14px rgba(110, 50, 10, 0.35);
+          0 12px 30px -14px rgba(0, 0, 0, 0.12);
       }
 
       .entry:hover {
@@ -585,7 +584,7 @@
         padding-top: 1.5rem;
         font-size: 0.75rem;
         letter-spacing: 0.01em;
-        color: var(--gold);
+        color: var(--ink);
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
@@ -602,7 +601,7 @@
       }
 
       footer a {
-        color: var(--gold);
+        color: var(--ink);
         text-decoration: none;
       }
 
