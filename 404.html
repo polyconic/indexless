@@ -11,8 +11,7 @@
     <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1f1f1e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1f1f1e" />
 
     <script type="speculationrules">
     {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/essays/*"}}]}, "eagerness": "moderate"}]}
@@ -25,9 +24,7 @@
         root.classList.add("js");
         var stored = null;
         try { stored = localStorage.getItem("indexless-theme"); } catch (e) {}
-        var light = stored
-          ? stored === "light"
-          : window.matchMedia("(prefers-color-scheme: light)").matches;
+        var light = stored === "light";
         if (light) root.classList.add("light");
       })();
     </script>

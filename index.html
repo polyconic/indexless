@@ -11,8 +11,7 @@
     <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#f0dcc0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#3d150b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#3d150b" />
 
     <meta property="og:title" content="indexless" />
     <meta property="og:description" content="A curated library of technical documents, research papers and cultural artifacts." />
@@ -61,9 +60,7 @@
         root.classList.add("js");
         var stored = null;
         try { stored = localStorage.getItem("indexless-theme"); } catch (e) {}
-        var light = stored
-          ? stored === "light"
-          : window.matchMedia("(prefers-color-scheme: light)").matches;
+        var light = stored === "light";
         if (light) root.classList.add("light");
       })();
     </script>
@@ -83,15 +80,6 @@
         --card: rgba(26, 9, 5, 0.52);
         --card-hover: rgba(26, 9, 5, 0.64);
         --card-edge: rgba(255, 214, 150, 0.09);
-        /* backdrop */
-        --bd-base: #2e0f08;
-        --bd-warm: #a8401b;
-        --bd-deep: #6e2310;
-        --bd-line: #ff8a3a;
-        --bd-line-hot: #ffc070;
-        --bd-fringe: #bcd35c;
-        --bd-vignette: rgba(18, 5, 2, 0.78);
-        --bd-grain: 0.22;
         color-scheme: dark;
       }
 
@@ -108,82 +96,7 @@
         --card: rgba(255, 248, 234, 0.58);
         --card-hover: rgba(255, 248, 234, 0.74);
         --card-edge: rgba(120, 60, 20, 0.1);
-        --bd-base: #f0dcc0;
-        --bd-warm: #f3b98a;
-        --bd-deep: #e9c7a2;
-        --bd-line: #ea8240;
-        --bd-line-hot: #ffc27a;
-        --bd-fringe: #c8dc8a;
-        --bd-vignette: rgba(150, 80, 30, 0.28);
-        --bd-grain: 0.14;
         color-scheme: light;
-      }
-
-      /* ---------- backdrop: an out-of-focus macro shot of graph paper ---------- */
-
-      .backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        overflow: hidden;
-        pointer-events: none;
-        background:
-          radial-gradient(55% 45% at 28% 32%, var(--bd-warm), transparent 72%),
-          radial-gradient(50% 55% at 78% 72%, var(--bd-deep), transparent 70%),
-          var(--bd-base);
-      }
-
-      .bd-grid {
-        position: absolute;
-        inset: -30%;
-        --cell: 230px;
-        background-image:
-          repeating-linear-gradient(0deg,
-            transparent 0 calc(var(--cell) - 34px),
-            var(--bd-line) calc(var(--cell) - 25px),
-            var(--bd-line-hot) calc(var(--cell) - 17px),
-            var(--bd-line) calc(var(--cell) - 9px),
-            transparent var(--cell)),
-          repeating-linear-gradient(90deg,
-            transparent 0 calc(var(--cell) - 34px),
-            var(--bd-line) calc(var(--cell) - 25px),
-            var(--bd-line-hot) calc(var(--cell) - 17px),
-            var(--bd-line) calc(var(--cell) - 9px),
-            transparent var(--cell));
-        filter: blur(24px);
-        opacity: 0.8;
-        transform: perspective(1100px) rotateX(24deg) rotateZ(-7deg);
-        animation: bd-drift 90s ease-in-out infinite alternate;
-      }
-
-      /* chromatic fringe: a second, softer copy nudged up-left, the way
-         cheap glass smears green along bright edges */
-      .bd-grid.fringe {
-        --bd-line: var(--bd-fringe);
-        --bd-line-hot: var(--bd-fringe);
-        filter: blur(34px);
-        opacity: 0.32;
-        mix-blend-mode: screen;
-        margin: -14px 0 0 -14px;
-      }
-
-      .bd-vignette {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(120% 95% at 50% 48%, transparent 38%, var(--bd-vignette) 100%);
-      }
-
-      .bd-grain {
-        position: absolute;
-        inset: 0;
-        opacity: var(--bd-grain);
-        mix-blend-mode: overlay;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      }
-
-      @keyframes bd-drift {
-        from { translate: 0 0; }
-        to { translate: -60px 40px; }
       }
 
       *,
@@ -208,7 +121,7 @@
 
       /* Header and footer span the window; everything between sits in one
          centered 820px column. */
-      body > :not(.masthead):not(footer):not(.backdrop) {
+      body > :not(.masthead):not(footer) {
         width: 100%;
         max-width: 1060px;
         margin-inline: auto;
@@ -236,8 +149,10 @@
 
       /* ---------- nav ---------- */
 
+      /* wordmark centered, a rule either side, nav at the far right */
       .masthead {
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
         align-items: center;
         gap: clamp(0.75rem, 2vw, 1.5rem);
         margin-bottom: clamp(2.5rem, 9vh, 6rem);
@@ -250,6 +165,13 @@
         height: 1px;
         background: var(--gold);
         opacity: 0.7;
+      }
+
+      .masthead-side {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.75rem, 2vw, 1.5rem);
+        min-width: 0;
       }
 
       nav {
@@ -316,7 +238,7 @@
         font-size: 1rem;
         line-height: 1.6;
         color: var(--text);
-        text-align: center;
+        text-align: left;
         margin-block: 0 2rem;
         text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
       }
@@ -332,10 +254,7 @@
       }
 
       /* the controls stay in a narrower centred column above the grid */
-      .section > h2,
-      .toolbar,
-      .tagbar,
-      .count {
+      .toolbar {
         max-width: 720px;
         margin-inline: auto;
       }
@@ -368,8 +287,6 @@
         font-size: 0.85rem;
         color: var(--text);
         background: var(--card);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
         border: 1px solid var(--rule-solid);
         border-radius: 4px;
         padding: 0.5rem 2.4rem 0.5rem 0.65rem;
@@ -421,7 +338,7 @@
       .tagbar {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 0.35rem;
         margin-bottom: 1.75rem;
       }
@@ -454,7 +371,7 @@
       .count {
         font-size: 0.75rem;
         color: var(--faint);
-        text-align: center;
+        text-align: left;
         margin-block: 0 1.25rem;
       }
 
@@ -464,7 +381,7 @@
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 0.18em;
-        text-align: center;
+        text-align: left;
         margin-block: 0 1rem;
         color: var(--header);
         font-weight: 600;
@@ -486,8 +403,6 @@
         flex-direction: column;
         padding: 1rem 1.1rem 1.05rem;
         background: var(--card);
-        -webkit-backdrop-filter: blur(12px) saturate(1.15);
-        backdrop-filter: blur(12px) saturate(1.15);
         border-radius: 4px;
         box-shadow:
           inset 0 0 0 1px var(--card-edge),
@@ -700,6 +615,32 @@
       @media (max-width: 600px) {
         .masthead {
           margin-bottom: 2rem;
+          row-gap: 1.25rem;
+        }
+
+        /* no room for nav beside a centered wordmark: it moves to its own row */
+        .masthead-side {
+          display: contents;
+        }
+
+        nav {
+          grid-row: 1;
+          grid-column: 1 / -1;
+        }
+
+        .masthead > .masthead-rule {
+          grid-row: 2;
+          grid-column: 1;
+        }
+
+        .ascii-static {
+          grid-row: 2;
+          grid-column: 2;
+        }
+
+        .masthead-side > .masthead-rule {
+          grid-row: 2;
+          grid-column: 3;
         }
 
         .bio {
@@ -712,9 +653,6 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .bd-grid {
-          animation: none;
-        }
         *,
         *::before,
         *::after {
@@ -733,7 +671,6 @@
         }
 
         nav,
-        .backdrop,
         .masthead-rule,
         .toolbar,
         .tagbar,
@@ -756,16 +693,11 @@
   </head>
 
   <body>
-    <div class="backdrop" aria-hidden="true">
-      <div class="bd-grid"></div>
-      <div class="bd-grid fringe"></div>
-      <div class="bd-vignette"></div>
-      <div class="bd-grain"></div>
-    </div>
-
     <h1 class="visually-hidden">indexless</h1>
 
     <header class="masthead">
+      <span class="masthead-rule" aria-hidden="true"></span>
+
       <div class="ascii-static" aria-hidden="true">
         <pre class="ascii">
 ██╗███╗   ██╗██████╗ ███████╗██╗  ██╗██╗     ███████╗███████╗███████╗
@@ -776,6 +708,7 @@
 ╚═╝╚═╝  ╚═══╝╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝╚══════╝</pre>
       </div>
 
+      <div class="masthead-side">
       <span class="masthead-rule" aria-hidden="true"></span>
 
       <nav>
@@ -807,6 +740,7 @@
           </svg></a
         >
       </nav>
+      </div>
     </header>
 
     <p class="bio">
