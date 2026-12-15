@@ -1,0 +1,16 @@
+# indexless
+
+> indexless is a design and photography studio: record covers, album art and book design, portraits of musicians, and digital and film photography. The site also keeps a small curated library of technical documents and research papers on data, networks and computing. Static pages, no tracking, no accounts.
+
+Contact: hello@indexless.net
+
+## Studio
+
+- [Studio](https://indexless.net/): the work, in three sections on one page.
+- [Design](https://indexless.net/#design): 21 pieces. EP and single covers (Shifter; Highwater, Latency, Love You and Moonrise for WOLFMANWOOF), album art (Perception Perhaps), artwork (Medium, New Dark Paradise, Working Title), a record design, and two book covers (A Six Year Journey of Visuals; Design & Art).
+- [Projects](https://indexless.net/#projects): portrait and documentary sets with musicians. Tunde Adebimpe (TV on the Radio); Croz Boyce (Avey Tare & Geologist of Animal Collective), performing outdoors in a garden; Charles Goodan (Grammy Award-winning producer), in his studio.
+- [Photo](https://indexless.net/#photo): digital and film photography, alternating: portraits, landscapes, desert, coast and city.
+
+## Library
+
+- [Library](https://indexless.net/library/): a curated reading list of technical documents, research papers and cultural artifacts, each with author, year, source and a one-line note. Topics: networks, systems, cryptography, machine learning, programming languages, mathematics, geospatial, government archives and the web. Entries link out to the original sources; indexless does not host copies. Every entry has a permalink (`/library/#id`) and the list can be filtered by URL (`/library/?q=term`, `/library/?t=tag`).
