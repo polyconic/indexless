@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>indexless | library of technical documents &amp; research papers</title>
+    <title>indexless | design &amp; photography studio</title>
     <link rel="canonical" href="https://indexless.net/" />
-    <meta name="description" content="indexless is a curated library of technical documents, research papers and cultural artifacts on data, networks and computing. No tracking, no accounts." />
+    <meta name="description" content="indexless is a design and photography studio: record covers, books, artwork and portraits. The library of technical documents lives at /library." />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="theme-color" content="#000000" />
 
-    <meta property="og:title" content="indexless" />
-    <meta property="og:description" content="A curated library of technical documents, research papers and cultural artifacts." />
+    <meta property="og:title" content="indexless studio" />
+    <meta property="og:description" content="Design and photography." />
     <meta property="og:image" content="https://indexless.net/social.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="2400" />
@@ -24,79 +24,53 @@
     <meta property="og:site_name" content="indexless" />
     <meta property="og:url" content="https://indexless.net/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="indexless" />
-    <meta name="twitter:description" content="A curated library of technical documents, research papers and cultural artifacts." />
+    <meta name="twitter:title" content="indexless studio" />
+    <meta name="twitter:description" content="Design and photography." />
     <meta name="twitter:image" content="https://indexless.net/social.png" />
     <meta name="twitter:image:alt" content="INDEXLESS in white stencil lettering on black" />
 
     <script type="speculationrules">
-    {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/essays/*"}}]}, "eagerness": "moderate"}]}
+    {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/essays/*"}}, {"not": {"href_matches": "/work/*"}}]}, "eagerness": "moderate"}]}
     </script>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "indexless",
+      "name": "indexless studio",
       "url": "https://indexless.net/",
-      "description": "A curated library of technical documents, research papers and cultural artifacts on data, networks and computing.",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "about": [
-        { "@type": "Thing", "name": "Computer networks" },
-        { "@type": "Thing", "name": "Cryptography" },
-        { "@type": "Thing", "name": "Distributed systems" },
-        { "@type": "Thing", "name": "Machine learning" },
-        { "@type": "Thing", "name": "Programming languages" },
-        { "@type": "Thing", "name": "Mathematics" }
-      ]
+      "description": "Design and photography: record covers, books, artwork and portraits.",
+      "inLanguage": "en"
     }
     </script>
 
-    <!-- Must stay in <head>: moving it later reintroduces the theme flash. -->
+    <!-- Must stay in <head>, before first paint.
+         The library lived at / until 2026-12-15. Old links carried ?q= / ?t= / ?sort=
+         or an entry #id; send those on to /library/ before anything draws. -->
     <script>
       (function () {
-        var root = document.documentElement;
-        root.classList.add("js");
-        var stored = null;
-        try { stored = localStorage.getItem("indexless-theme"); } catch (e) {}
-        var light = stored === "light";
-        if (light) root.classList.add("light");
+        var s = location.search, h = location.hash;
+        var own = /^#(design|projects|photo|tunde|croz|goodan)?$/;
+        if (/[?&](q|t|sort)=/.test(s) || (h && !own.test(h))) {
+          location.replace('/library/' + s + h);
+          return;
+        }
+        document.documentElement.classList.add('js');
       })();
     </script>
 
     <style>
       :root {
-        --bg: rgb(30, 30, 30);
+        --bg: #000;
         --text: #ededed;
-        --dim: #9a9a9a;
-        --faint: #717171;
-        --rule: #35353300;
-        --rule-solid: rgba(255, 255, 255, 0.14);
-        --accent: #fff;
-        --ink: #ededed;
-        --header: #fff;
-        --chip-bg: rgba(255, 255, 255, 0.05);
-        --card: rgba(255, 255, 255, 0.035);
-        --card-hover: rgba(255, 255, 255, 0.06);
-        --card-edge: rgba(255, 255, 255, 0.07);
+        --dim: #8c8c8c;
+        --faint: #565656;
+        --rule: rgba(255, 255, 255, 0.12);
+        --tile: #0a0a0a;
+        --gap: 3px;
+        --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas,
+          'Liberation Mono', monospace;
         color-scheme: dark;
-      }
-
-      :root.light {
-        --bg: #fafafa;
-        --text: #171717;
-        --dim: #5f5f5f;
-        --faint: #8a8a8a;
-        --rule-solid: rgba(0, 0, 0, 0.12);
-        --accent: #000;
-        --ink: #171717;
-        --header: #000;
-        --chip-bg: rgba(0, 0, 0, 0.04);
-        --card: #fff;
-        --card-hover: #fff;
-        --card-edge: rgba(0, 0, 0, 0.08);
-        color-scheme: light;
       }
 
       *,
@@ -105,31 +79,37 @@
         box-sizing: border-box;
       }
 
+      html {
+        background: var(--bg);
+      }
+
       body {
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
           Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        background-color: var(--bg);
+        background: var(--bg);
         color: var(--text);
         margin: 0;
         padding: 2.25rem clamp(1.25rem, 5vw, 5.5rem) 2rem;
-        min-height: 100vh;
         min-height: 100svh;
         display: flex;
         flex-direction: column;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
 
-      /* Header and footer span the window; everything between sits in one
-         centered 820px column. */
-      body > :not(.masthead):not(footer) {
-        width: 100%;
-        max-width: 1060px;
-        margin-inline: auto;
+      /* faint static grain over everything but the lightbox */
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
 
       .mono {
-        font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco,
-          Consolas, 'Liberation Mono', monospace;
+        font-family: var(--mono);
       }
 
       .visually-hidden {
@@ -141,30 +121,34 @@
         white-space: nowrap;
       }
 
-      :where(a, button, input, select):focus-visible {
-        outline: 2px solid var(--accent);
+      :where(a, button):focus-visible {
+        outline: 1px solid var(--text);
         outline-offset: 3px;
-        border-radius: 2px;
       }
 
-      /* ---------- nav ---------- */
+      main,
+      .hero {
+        width: 100%;
+        max-width: 1480px;
+        margin-inline: auto;
+      }
 
-      /* wordmark centered, a rule either side, nav at the far right */
+      /* ---------- masthead (same wordmark and rules as the library) ---------- */
+
       .masthead {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
         gap: clamp(0.75rem, 2vw, 1.5rem);
-        margin-bottom: clamp(2.5rem, 9vh, 6rem);
+        margin-bottom: clamp(3rem, 12vh, 8rem);
       }
 
-      /* the thin line running from the wordmark to the nav */
       .masthead-rule {
         flex: 1 1 auto;
         min-width: 1.5rem;
         height: 1px;
-        background: var(--ink);
-        opacity: 0.7;
+        background: var(--text);
+        opacity: 0.55;
       }
 
       .masthead-side {
@@ -174,55 +158,12 @@
         min-width: 0;
       }
 
-      nav {
-        view-transition-name: site-nav;
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        flex: none;
-      }
-
-      .toggle-btn,
-      .email-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 2.1rem;
-        min-height: 1.9rem;
-        border: 1px solid transparent;
-        background: none;
-        color: var(--ink);
-        border-radius: 999px;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1;
-        padding: 4px 10px;
-        text-decoration: none;
-        transition: color 0.15s ease, border-color 0.15s ease;
-        cursor: pointer;
-      }
-
-      .email-btn svg {
-        display: block;
-        width: 15px;
-        height: 15px;
-      }
-
-      .toggle-btn:hover,
-      .email-btn:hover {
-        color: var(--text);
-      }
-
-      /* ---------- masthead ---------- */
-
       .ascii-static {
-        flex: 0 1 auto;
         min-width: 0;
       }
 
       .ascii-static pre {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          'Liberation Mono', monospace;
+        font-family: var(--mono);
         font-size: clamp(3.4px, 0.62vw, 6.5px);
         line-height: 1.05;
         white-space: pre;
@@ -230,378 +171,332 @@
         width: fit-content;
         max-width: 100%;
         margin: 0;
-        color: var(--ink);
-      }
-
-      .bio {
-        font-size: 1rem;
-        line-height: 1.6;
         color: var(--text);
-        text-align: left;
-        margin-block: 0 2rem;
-        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
       }
 
-      :root.light .bio {
-        text-shadow: none;
-      }
-
-      .content {
-        max-width: 1060px;
-        width: 100%;
-        flex: 1 0 auto;
-      }
-
-      /* the controls stay in a narrower centred column above the grid */
-      .toolbar {
-        max-width: 720px;
-      }
-
-      /* ---------- toolbar ---------- */
-
-      html:not(.js) .toolbar,
-      html:not(.js) .count {
-        display: none;
-      }
-
-      .toolbar {
+      nav {
+        view-transition-name: site-nav;
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
         align-items: center;
-        margin-bottom: 1rem;
+        gap: 0.25rem;
+        flex: none;
       }
 
-      .search-wrap {
-        position: relative;
-        flex: 1 1 16rem;
-        min-width: 12rem;
-      }
-
-      #search {
-        width: 100%;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
-        font-size: 0.85rem;
-        color: var(--text);
-        background: var(--card);
-        border: 1px solid var(--rule-solid);
-        border-radius: 4px;
-        padding: 0.5rem 2.4rem 0.5rem 0.65rem;
-      }
-
-      #search::placeholder {
-        color: var(--faint);
-      }
-
-      #search:focus {
-        border-color: var(--dim);
-      }
-
-      .slash-hint {
-        position: absolute;
-        right: 0.55rem;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 0.7rem;
-        color: var(--faint);
-        border: 1px solid var(--rule-solid);
-        border-radius: 3px;
-        padding: 0 0.3rem;
-        pointer-events: none;
-      }
-
-      #search:not(:placeholder-shown) ~ .slash-hint {
-        opacity: 0;
-      }
-
-      @media (pointer: coarse) {
-        .slash-hint {
-          display: none;
-        }
-      }
-
-      #sort {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
-        font-size: 0.8rem;
-        color: var(--dim);
-        background: var(--card);
-        border: 1px solid var(--rule-solid);
-        border-radius: 4px;
-        padding: 0.5rem 0.5rem;
-        cursor: pointer;
-      }
-
-      .tagbar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 0.35rem 1.1rem;
-        margin-bottom: 1.75rem;
-      }
-
-      .tag-btn {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
+      .nav-link,
+      .email-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.9rem;
+        padding: 4px 8px;
+        font-family: var(--mono);
         font-size: 0.72rem;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         color: var(--dim);
-        background: none;
-        border: 0;
-        padding: 0.2rem 0;
-        text-decoration: underline 1px transparent;
-        text-underline-offset: 0.3em;
-        cursor: pointer;
-        transition: color 0.15s ease, text-decoration-color 0.15s ease;
+        text-decoration: none;
+        transition: color 0.15s ease;
       }
 
-      .tag-btn:hover {
+      .nav-link:hover,
+      .nav-link[aria-current='page'],
+      .email-btn:hover {
         color: var(--text);
       }
 
-      .tag-btn[aria-pressed='true'] {
-        color: var(--accent);
-        text-decoration-color: currentColor;
+      .email-btn svg {
+        width: 15px;
+        height: 15px;
       }
 
-      .count {
-        font-size: 0.75rem;
-        color: var(--faint);
-        text-align: left;
-        margin-block: 0 1.25rem;
+      /* ---------- hero ---------- */
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 2rem 4rem;
+        margin-bottom: clamp(4rem, 14vh, 9rem);
       }
 
-      /* ---------- entries ---------- */
-
-      .section h2 {
-        font-size: 0.8rem;
+      .eyebrow {
+        margin: 0 0 1.25rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        letter-spacing: 0.18em;
-        text-align: left;
-        margin-block: 0 1rem;
-        color: var(--header);
-        font-weight: 600;
+        color: var(--dim);
       }
 
-      /* entries are soft tiles clustered in the middle of the page,
-         sitting on the blur like sleeves on a table */
-      .entries {
+      .statement {
+        margin: 0;
+        font-size: clamp(2.4rem, 6.4vw, 6rem);
+        line-height: 0.95;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+      }
+
+      .statement span {
+        color: var(--faint);
+      }
+
+      .toc {
         list-style: none;
         margin: 0;
         padding: 0;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        min-width: 15rem;
+      }
+
+      .toc a {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-        gap: 12px;
-      }
-
-      .entry {
-        display: flex;
-        flex-direction: column;
-        padding: 1rem 1.1rem 1.05rem;
-        background: var(--card);
-        border-radius: 4px;
-        box-shadow:
-          inset 0 0 0 1px var(--card-edge),
-          0 12px 32px -10px rgba(0, 0, 0, 0.45);
-        transition: background-color 0.2s ease, transform 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      :root.light .entry {
-        box-shadow:
-          inset 0 0 0 1px var(--card-edge),
-          0 12px 30px -14px rgba(0, 0, 0, 0.12);
-      }
-
-      .entry:hover {
-        background: var(--card-hover);
-        transform: translateY(-2px);
-      }
-
-      .entry.is-current {
-        box-shadow:
-          inset 0 0 0 1px var(--accent),
-          0 12px 32px -10px rgba(0, 0, 0, 0.45);
-      }
-
-      .entry[hidden] {
-        display: none;
-      }
-
-      .title {
-        display: inline;
+        grid-template-columns: 2.25rem 1fr auto;
+        padding: 0.55rem 0;
+        border-top: 1px solid var(--rule);
+        color: var(--dim);
         text-decoration: none;
+        transition: color 0.15s ease, padding 0.25s ease;
+      }
+
+      .toc li:last-child a {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .toc a:hover {
         color: var(--text);
-        font-size: 1rem;
-        line-height: 1.45;
-        background-image: linear-gradient(var(--text), var(--text));
-        background-repeat: no-repeat;
-        background-position: 0 100%;
-        background-size: 0% 1px;
-        transition: background-size 0.25s ease;
+        padding-left: 0.4rem;
       }
 
-      .title:hover,
-      .title:focus-visible {
-        background-size: 100% 1px;
-      }
-
-      .meta {
-        margin: 0.3rem 0 0 0;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
-        font-size: 0.73rem;
-        line-height: 1.7;
+      .toc .n {
         color: var(--faint);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0 0.45rem;
       }
 
-      .meta .author {
-        color: var(--dim);
-      }
+      /* ---------- sections ---------- */
 
-      .meta .sep::before {
-        content: '·';
-      }
-
-      .meta .ft {
-        border: 1px solid var(--rule-solid);
-        border-radius: 3px;
-        padding: 0 0.28rem;
-        font-size: 0.65rem;
-        letter-spacing: 0.04em;
-      }
-
-      .meta .tag-inline {
-        font: inherit;
-        color: var(--faint);
-        background: none;
-        border: 0;
-        padding: 0;
-        cursor: pointer;
-      }
-
-      .meta .tag-inline:hover {
-        color: var(--accent);
-      }
-
-      .note {
-        margin: 0.35rem 0 0 0;
-        font-size: 0.85rem;
-        line-height: 1.6;
-        color: var(--dim);
-        max-width: 68ch;
-      }
-
-      .note:empty {
-        display: none;
-      }
-
-      .toolbtn {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
-        font-size: 0.8rem;
-        color: var(--dim);
-        background: var(--card);
-        border: 1px solid var(--rule-solid);
-        border-radius: 4px;
-        padding: 0.5rem 0.65rem;
-        cursor: pointer;
-        transition: color 0.15s ease, border-color 0.15s ease;
-      }
-
-      .toolbtn:hover {
-        color: var(--text);
-        border-color: var(--dim);
-      }
-
-      .meta .plink {
-        color: var(--faint);
-        text-decoration: none;
-        margin-left: auto;
-        opacity: 0;
-        transition: opacity 0.15s ease, color 0.15s ease;
-      }
-
-      .entry:hover .plink,
-      .entry.is-current .plink,
-      .plink:focus-visible {
-        opacity: 1;
-      }
-
-      .plink:hover {
-        color: var(--accent);
-      }
-
-      .entry {
+      section {
+        margin-bottom: clamp(5rem, 14vh, 9rem);
         scroll-margin-top: 1.5rem;
       }
 
-      .entry:target .title,
-      .entry.is-current .title {
-        background-size: 100% 1px;
+      .sec-head {
+        display: grid;
+        grid-template-columns: 3rem 1fr auto;
+        align-items: baseline;
+        margin: 0 0 1.25rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--rule);
+        font-size: 0.72rem;
+        font-weight: 400;
+        font-family: var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
 
-      @view-transition {
-        navigation: auto;
+      .sec-head .n,
+      .sec-head .count {
+        color: var(--faint);
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        ::view-transition-group(*),
-        ::view-transition-old(*),
-        ::view-transition-new(*) {
-          animation: none !important;
+      .grid {
+        display: grid;
+        gap: var(--gap);
+      }
+
+      .grid-design {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .grid-project {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-photo {
+        display: block;
+        columns: 3;
+        column-gap: var(--gap);
+      }
+
+      .tile {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background: var(--tile);
+        aspect-ratio: 1;
+        cursor: zoom-in;
+        transition: filter 0.35s ease;
+      }
+
+      .grid-project .tile {
+        aspect-ratio: 3 / 2;
+      }
+
+      .tile-photo {
+        aspect-ratio: auto;
+        break-inside: avoid;
+        margin-bottom: var(--gap);
+      }
+
+      .tile img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.7s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .tile-photo img {
+        height: auto;
+      }
+
+      /* the two book covers aren't square: shown whole, floating in the tile */
+      .tile.fit img {
+        object-fit: contain;
+        padding: 9%;
+      }
+
+      .js .tile img {
+        opacity: 0;
+      }
+
+      .js .tile img.in {
+        opacity: 1;
+      }
+
+      .cap {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        gap: 0.75rem;
+        padding: 2.5rem 0.8rem 0.7rem;
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+      }
+
+      .cap .n {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      @media (hover: hover) {
+        .grid:hover .tile:not(:hover) {
+          filter: brightness(0.32) grayscale(0.6);
+        }
+
+        .tile:hover img {
+          transform: scale(1.025);
+        }
+
+        .tile:hover .cap,
+        .tile:focus-visible .cap {
+          opacity: 1;
+          transform: none;
         }
       }
 
-      mark {
-        background: transparent;
-        color: var(--accent);
-        font-weight: 600;
+      /* ---------- projects ---------- */
+
+      .project + .project {
+        margin-top: clamp(2.5rem, 7vh, 4.5rem);
       }
 
-      .empty {
+      .project-head {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: baseline;
+        gap: 0.4rem 1.25rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .project-head h3 {
+        margin: 0;
+        font-size: clamp(1.3rem, 2.4vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+
+      .credit {
+        margin: 0;
+        font-size: 0.85rem;
         color: var(--dim);
-        font-size: 0.9rem;
-        text-align: center;
-        padding: 2rem 0;
       }
 
-      .empty[hidden] {
-        display: none;
+      .project-head .count {
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+
+      /* ---------- library teaser ---------- */
+
+      .to-library {
+        display: grid;
+        grid-template-columns: 3rem 1fr auto;
+        align-items: baseline;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .to-library .n {
+        font-size: 0.72rem;
+        color: var(--faint);
+      }
+
+      .to-library strong {
+        font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+        font-weight: 500;
+        letter-spacing: -0.035em;
+      }
+
+      .to-library p {
+        grid-column: 2;
+        margin: 0.4rem 0 0;
+        font-size: 0.85rem;
+        color: var(--dim);
+      }
+
+      .to-library .arrow {
+        grid-row: 1;
+        grid-column: 3;
+        font-family: var(--mono);
+        transition: transform 0.25s ease;
+      }
+
+      .to-library:hover .arrow {
+        transform: translateX(8px);
       }
 
       /* ---------- footer ---------- */
 
       footer {
         view-transition-name: site-footer;
-        flex-shrink: 0;
-        margin-top: 5rem;
-        padding-top: 1.5rem;
-        font-size: 0.75rem;
-        letter-spacing: 0.01em;
-        color: var(--ink);
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-items: baseline;
-        gap: 0.4rem 2.25rem;
         width: 100%;
-      }
-
-      .footer-left {
+        max-width: 1480px;
+        margin: auto auto 0;
+        padding-top: 1.5rem;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.4rem 1rem;
-        opacity: 0.75;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
       }
 
       footer a {
-        color: var(--ink);
+        color: var(--dim);
         text-decoration: none;
       }
 
@@ -609,13 +504,165 @@
         color: var(--text);
       }
 
+      footer .links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      /* ---------- lightbox ---------- */
+
+      .lb {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background: rgba(0, 0, 0, 0.97);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+      }
+
+      .lb.open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.25s ease;
+      }
+
+      .lb-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem clamp(1rem, 3vw, 2rem);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      .lb-stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+        padding: 0 clamp(0.5rem, 6vw, 5rem);
+      }
+
+      .lb-stage img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: opacity 0.2s ease;
+      }
+
+      .lb-stage img.swap {
+        opacity: 0;
+      }
+
+      .lb-btn {
+        background: none;
+        border: 0;
+        padding: 0.6rem;
+        color: var(--dim);
+        cursor: pointer;
+        font: inherit;
+        transition: color 0.15s ease;
+      }
+
+      .lb-btn:hover {
+        color: var(--text);
+      }
+
+      .lb-prev,
+      .lb-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .lb-prev {
+        left: clamp(0rem, 1.5vw, 1.25rem);
+      }
+
+      .lb-next {
+        right: clamp(0rem, 1.5vw, 1.25rem);
+      }
+
+      .lb-btn svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+      }
+
+      .lb-cap {
+        padding: 1rem clamp(1rem, 3vw, 2rem) 1.4rem;
+        font-size: 0.8rem;
+        color: var(--dim);
+        text-align: center;
+      }
+
+      .lb-cap strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      /* ---------- small screens ---------- */
+
+      @media (max-width: 1000px) {
+        .grid-design {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-photo {
+          columns: 2;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          min-width: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .grid-design,
+        .grid-project {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* odd counts (Croz 3, Goodan 9): first frame runs full width, no hole */
+        .grid-project .tile:first-child:nth-last-child(2n + 1) {
+          grid-column: 1 / -1;
+        }
+
+        .project-head {
+          grid-template-columns: 1fr auto;
+        }
+
+        .credit {
+          grid-row: 2;
+          grid-column: 1 / -1;
+        }
+
+        .lb-prev,
+        .lb-next {
+          display: none;
+        }
+      }
+
       @media (max-width: 600px) {
         .masthead {
-          margin-bottom: 2rem;
+          margin-bottom: 3rem;
           row-gap: 1.25rem;
         }
 
-        /* no room for nav beside a centered wordmark: it moves to its own row */
         .masthead-side {
           display: contents;
         }
@@ -623,6 +670,7 @@
         nav {
           grid-row: 1;
           grid-column: 1 / -1;
+          justify-content: flex-end;
         }
 
         .masthead > .masthead-rule {
@@ -639,14 +687,6 @@
           grid-row: 2;
           grid-column: 3;
         }
-
-        .bio {
-          font-size: 0.95rem;
-        }
-
-        footer {
-          justify-content: center;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -656,41 +696,19 @@
           transition-duration: 0.01ms !important;
           animation-duration: 0.01ms !important;
         }
-      }
 
-      @media print {
-        :root {
-          --bg: #fff;
-          --text: #000;
-          --dim: #333;
-          --faint: #555;
-          --rule-solid: #ccc;
-        }
-
-        nav,
-        .masthead-rule,
-        .toolbar,
-        .tagbar,
-        .slash-hint {
-          display: none !important;
-        }
-
-        body {
-          padding: 0;
-        }
-
-        .title::after {
-          content: ' <' attr(href) '>';
-          font-size: 0.7rem;
-          color: #555;
-          word-break: break-all;
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
         }
       }
     </style>
+    <noscript><style>.tile img { opacity: 1 !important; }</style></noscript>
   </head>
 
   <body>
-    <h1 class="visually-hidden">indexless</h1>
+    <h1 class="visually-hidden">indexless studio</h1>
 
     <header class="masthead">
       <span class="masthead-rule" aria-hidden="true"></span>
@@ -706,626 +724,283 @@
       </div>
 
       <div class="masthead-side">
-      <span class="masthead-rule" aria-hidden="true"></span>
+        <span class="masthead-rule" aria-hidden="true"></span>
 
-      <nav>
-        <button
-          class="toggle-btn"
-          id="theme-toggle"
-          type="button"
-          aria-pressed="false"
-          aria-label="Switch to light theme"
-        >
-          <span aria-hidden="true">☀︎ / ☾</span>
-        </button>
-        <a
-          href="mailto:hello@indexless.net"
-          class="email-btn"
-          title="Send an email"
-          aria-label="Send an email"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg></a
-        >
-      </nav>
+        <nav aria-label="Site">
+          <a href="/" class="nav-link" aria-current="page">studio</a>
+          <a href="/library/" class="nav-link">library</a>
+          <a href="mailto:hello@indexless.net" class="email-btn" title="Send an email" aria-label="Send an email"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" /></svg
+          ></a>
+        </nav>
       </div>
     </header>
 
-    <p class="bio">
-      The indexless library of data and networks.<br />
-      Technical documents, research papers, and other cultural artifacts.
-    </p>
-
-    <main class="content">
-      <div class="section">
-        <h2 id="works-heading">Selected Works</h2>
-
-        <div class="toolbar" role="search">
-          <div class="search-wrap">
-            <label class="visually-hidden" for="search">Search the library</label>
-            <input
-              id="search"
-              type="search"
-              placeholder="filter by title, author, year…"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <span class="slash-hint" aria-hidden="true">/</span>
-          </div>
-          <label class="visually-hidden" for="sort">Sort order</label>
-          <select id="sort">
-            <option value="curated">curated</option>
-            <option value="newest">newest first</option>
-            <option value="oldest">oldest first</option>
-            <option value="title">a–z</option>
-          </select>
-          <button type="button" id="random" class="toolbtn" title="Jump to a random document">random</button>
-        </div>
-
-        <div class="tagbar" id="tagbar" role="group" aria-label="Filter by topic"></div>
-
-        <p class="count" id="count" role="status" aria-live="polite"></p>
-
-        <ul class="entries" id="entries" aria-labelledby="works-heading">
-          <li class="entry" id="baran-1962" data-year="1962" data-tags="networks systems">
-            <a class="title" href="https://www.rand.org/pubs/papers/P2626.html" target="_blank" rel="noopener noreferrer">On Distributed Communications Networks</a>
-            <p class="meta"><span class="author">Paul Baran</span><span class="sep"></span><span class="year">1962</span></p>
-            <p class="note">RAND's case for distributed mesh routing and "message blocks" — the survivability argument packet switching was built on.</p>
-          </li>
-
-          <li class="entry" id="bitcoin-2008" data-year="2008" data-tags="crypto networks">
-            <a class="title" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">Bitcoin: A Peer-to-Peer Electronic Cash System</a>
-            <p class="meta"><span class="author">Satoshi Nakamoto</span><span class="sep"></span><span class="year">2008</span></p>
-            <p class="note">Nine pages on using a proof-of-work chain to order transactions without a trusted third party.</p>
-          </li>
-
-          <li class="entry" id="shielded-bitcoin-2026" data-year="2026" data-tags="crypto networks">
-            <a class="title" href="https://www.allocinit.xyz/uploads/shielded-bitcoin.pdf" target="_blank" rel="noopener noreferrer">Shielded Bitcoin: Private Transfers on the Bitcoin L1</a>
-            <p class="meta"><span class="author">Clara Shikhelman, Mikhail Komarov and Aleksei Moskvin</span><span class="sep"></span><span class="year">2026</span></p>
-            <p class="note">Zcash-style private transfers on Bitcoin itself: encrypted notes and zero-knowledge proofs, with no consensus changes and no separate chain.</p>
-          </li>
-
-          <li class="entry" id="tesla-fbi-1957" data-year="1957" data-tags="archive gov">
-            <a class="title" href="https://vault.fbi.gov/nikola-tesla/Nikola%20Tesla%20Part%2003%20%28Final%29" target="_blank" rel="noopener noreferrer">Nikola Tesla Files, Part 3</a>
-            <p class="meta"><span class="author">Federal Bureau of Investigation</span><span class="sep"></span><span class="year">1957</span></p>
-            <p class="note">The Bureau's file on the custody and review of Tesla's papers following his death in 1943.</p>
-          </li>
-
-          <li class="entry" id="textfiles-1998" data-year="1998" data-tags="archive">
-            <a class="title" href="http://textfiles.com/directory.html" target="_blank" rel="noopener noreferrer">The TEXTFILES.COM Archive</a>
-            <p class="meta"><span class="author">Various BBS authors, compiled by Jason Scott</span><span class="sep"></span><span class="year">1998</span></p>
-            <p class="note">The written record of the BBS era — phreaking, zines, ANSI art, and the folklore of dial-up culture.</p>
-          </li>
-
-          <li class="entry" id="overpass-2011" data-year="2011" data-tags="geo">
-            <a class="title" href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37364.pdf" target="_blank" rel="noopener noreferrer">Geometric Overpass Extraction from Vector Road Data and DSMs</a>
-            <p class="meta"><span class="author">Joshua Schpok</span><span class="sep"></span><span class="year">2011</span></p>
-            <p class="note">Working out which roads pass over which, from flat vector road data plus a digital surface model.</p>
-          </li>
-
-          <li class="entry" id="omnisec-2025" data-year="2025" data-tags="ml systems">
-            <a class="title" href="https://arxiv.org/pdf/2503.03108" target="_blank" rel="noopener noreferrer">OMNISEC: LLM-Driven Provenance-based Intrusion Detection</a>
-            <p class="meta"><span class="author">Wenrui Cheng et al.</span><span class="sep"></span><span class="year">2025</span></p>
-            <p class="note">Pointing a language model at system provenance graphs to flag intrusions without hand-written detection rules.</p>
-          </li>
-
-          <li class="entry" id="erts-1-1974" data-year="1974" data-tags="geo gov">
-            <a class="title" href="https://ntrs.nasa.gov/api/citations/19750013705/downloads/19750013705.pdf" target="_blank" rel="noopener noreferrer">The ERTS-1 Investigation (ER-600)</a>
-            <p class="meta"><span class="author">R. Bryan Erb</span><span class="sep"></span><span class="year">1974</span></p>
-            <p class="note">NASA on the first Earth Resources Technology Satellite — the mission later renamed Landsat 1.</p>
-          </li>
-
-          <li class="entry" id="edible-plants-2003" data-year="2003" data-tags="archive gov">
-            <a class="title" href="https://archive.org/details/the-official-u.-s.-army-illustrated-guide-to-edible-wild-plants/mode/2up" target="_blank" rel="noopener noreferrer">The Official U.S. Army Illustrated Guide to Edible Wild Plants</a>
-            <p class="meta"><span class="author">U.S. Army</span><span class="sep"></span><span class="year">2003</span></p>
-            <p class="note">Field identification of edible wild plants, illustrated, from the Army's survival curriculum.</p>
-          </li>
-
-          <li class="entry" id="la-sirens-2006" data-year="2006" data-tags="archive">
-            <a class="title" href="http://www.wirechief.com/sirens/index.htm" target="_blank" rel="noopener noreferrer">Los Angeles Air Raid Sirens Archive</a>
-            <p class="meta"><span class="author">Dennis H</span><span class="sep"></span><span class="year">2006</span></p>
-            <p class="note">A hobbyist's survey of the city's Cold War civil-defense siren network: models, sites, and recordings.</p>
-          </li>
-
-          <li class="entry" id="c2pa-2020" data-year="2020" data-tags="crypto web">
-            <a class="title" href="https://acrobat.adobe.com/link/track?uri=urn%3Aaaid%3Ascds%3AUS%3A2c6361d5-b8da-4aca-89bd-1ed66cd22d19" target="_blank" rel="noopener noreferrer">Coalition for Content Provenance and Authenticity (C2PA)</a>
-            <p class="meta"><span class="author">Leonard Rosenthol et al.</span><span class="sep"></span><span class="year">2020</span></p>
-            <p class="note">The spec for cryptographically signed provenance metadata bound to images, audio, and video.</p>
-          </li>
-
-          <li class="entry" id="attention-2017" data-year="2017" data-tags="ml">
-            <a class="title" href="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>
-            <p class="meta"><span class="author">Ashish Vaswani et al.</span><span class="sep"></span><span class="year">2017</span></p>
-            <p class="note">The Transformer: attention alone, no recurrence, no convolution. Most of the current field descends from this.</p>
-          </li>
-
-          <li class="entry" id="first-language-1981" data-year="1981" data-tags="languages">
-            <a class="title" href="https://fermatslibrary.com/s/the-consequences-of-ones-first-programming-language" target="_blank" rel="noopener noreferrer">The Consequences of One's First Programming Language</a>
-            <p class="meta"><span class="author">Richard L. Wexelblat</span><span class="sep"></span><span class="year">1981</span></p>
-            <p class="note">An early look at how the first language you learn shapes the way you write every language after it.</p>
-          </li>
-
-          <li class="entry" id="llm-deanonymization-2026" data-year="2026" data-tags="ml web">
-            <a class="title" href="https://arxiv.org/pdf/2602.16800" target="_blank" rel="noopener noreferrer">Large-scale Online Deanonymization with LLMs</a>
-            <p class="meta"><span class="author">Simon Lermen et al.</span><span class="sep"></span><span class="year">2026</span></p>
-            <p class="note">Matching pseudonymous accounts across platforms from raw text alone. Up to 68% recall at 90% precision, where classical methods found almost nothing.</p>
-          </li>
-
-          <li class="entry" id="mamba-2023" data-year="2023" data-tags="ml">
-            <a class="title" href="https://arxiv.org/pdf/2312.00752" target="_blank" rel="noopener noreferrer">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>
-            <p class="meta"><span class="author">Albert Gu and Tri Dao</span><span class="sep"></span><span class="year">2023</span></p>
-            <p class="note">Selective state space models — a linear-time architecture that stays competitive with attention at long context.</p>
-          </li>
-
-          <li class="entry" id="bitchat-2025" data-year="2025" data-tags="networks crypto">
-            <a class="title" href="https://github.com/permissionlesstech/bitchat/blob/main/WHITEPAPER.md" target="_blank" rel="noopener noreferrer">BitChat Protocol Whitepaper</a>
-            <p class="meta"><span class="author">Permissionlesstech</span><span class="sep"></span><span class="year">2025</span></p>
-            <p class="note">A Bluetooth mesh messaging protocol: no servers, no accounts, no phone numbers.</p>
-          </li>
-
-          <li class="entry" id="ruliad-2021" data-year="2021" data-tags="math">
-            <a class="title" href="https://writings.stephenwolfram.com/2021/11/the-concept-of-the-ruliad/" target="_blank" rel="noopener noreferrer">The Concept of the Ruliad</a>
-            <p class="meta"><span class="author">Stephen Wolfram</span><span class="sep"></span><span class="year">2021</span></p>
-            <p class="note">Wolfram's proposed limit object: the entangled result of running every possible computational rule.</p>
-          </li>
-
-          <li class="entry" id="blue-book-1977" data-year="1977" data-tags="archive gov">
-            <a class="title" href="https://vault.fbi.gov/Project%20Blue%20Book%20(UFO)%20/Project%20Blue%20Book%20(UFO)%20Part%2001%20(Final)/view" target="_blank" rel="noopener noreferrer">Project Blue Book (UFO) Files, Part 1</a>
-            <p class="meta"><span class="author">Federal Bureau of Investigation</span><span class="sep"></span><span class="year">1977</span></p>
-            <p class="note">The Bureau's file on the Air Force's long-running UFO investigation.</p>
-          </li>
-
-          <li class="entry" id="unison" data-year="" data-tags="languages">
-            <a class="title" href="https://unison-code.github.io/doc/manual.pdf" target="_blank" rel="noopener noreferrer">Unison: Combinatorial Register Allocation and Instruction Scheduling</a>
-            <p class="meta"><span class="author">Roberto Castañeda Lozano</span></p>
-            <p class="note">Treating register allocation and instruction scheduling as one combinatorial optimization problem instead of two heuristic passes.</p>
-          </li>
-
-          <li class="entry" id="nelson-1980" data-year="1980" data-tags="languages math">
-            <a class="title" href="https://people.eecs.berkeley.edu/~necula/Papers/nelson-thesis.pdf" target="_blank" rel="noopener noreferrer">Techniques for Program Verification</a>
-            <p class="meta"><span class="author">Greg Nelson</span><span class="sep"></span><span class="year">1980</span></p>
-            <p class="note">The thesis behind Simplify — congruence closure and the combination of decision procedures that SMT solvers still lean on.</p>
-          </li>
-
-          <li class="entry" id="end-to-end-1984" data-year="1984" data-tags="networks systems">
-            <a class="title" href="https://web.mit.edu/saltzer/www/publications/endtoend/endtoend.pdf" target="_blank" rel="noopener noreferrer">End-to-End Arguments in System Design</a>
-            <p class="meta"><span class="author">J. H. Saltzer, D. P. Reed and D. D. Clark</span><span class="sep"></span><span class="year">1984</span></p>
-            <p class="note">Why a function usually belongs at the endpoints of a system rather than in the network beneath it.</p>
-          </li>
-
-          <li class="entry" id="egraphs-2021" data-year="2021" data-tags="languages">
-            <a class="title" href="https://egraphs.org/" target="_blank" rel="noopener noreferrer">E-graphs Research Community</a>
-            <p class="meta"><span class="author">egraphs-good</span><span class="sep"></span><span class="year">2021</span></p>
-            <p class="note">The hub for equality saturation — rewriting programs by keeping every equivalent version around at once.</p>
-          </li>
-
-          <li class="entry" id="spectral-graph-2012" data-year="2012" data-tags="math">
-            <a class="title" href="https://math.uchicago.edu/~may/REU2012/REUPapers/JiangJ.pdf" target="_blank" rel="noopener noreferrer">An Introduction to Spectral Graph Theory</a>
-            <p class="meta"><span class="author">Jiaqi Jiang</span><span class="sep"></span><span class="year">2012</span></p>
-            <p class="note">Reading a graph's structure off the eigenvalues of its adjacency and Laplacian matrices.</p>
-          </li>
-
-          <li class="entry" id="blake3-2020" data-year="2020" data-tags="crypto">
-            <a class="title" href="https://github.com/BLAKE3-team/BLAKE3-specs?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">BLAKE3 Cryptographic Hash Function Specification</a>
-            <p class="meta"><span class="author">Jack O'Connor et al.</span><span class="sep"></span><span class="year">2020</span></p>
-            <p class="note">A Merkle-tree hash built to be fast and parallel: the spec, the test vectors, and the design rationale.</p>
-          </li>
-
-          <li class="entry" id="nested-learning-2025" data-year="2025" data-tags="ml">
-            <a class="title" href="https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/" target="_blank" rel="noopener noreferrer">Nested Learning: A New ML Paradigm for Continual Learning</a>
-            <p class="meta"><span class="author">Ali Behrouz &amp; Vahab Mirrokni</span><span class="sep"></span><span class="year">2025</span></p>
-            <p class="note">Framing a model as nested optimization problems running at different update rates, aimed at learning without forgetting.</p>
-          </li>
-
-          <li class="entry" id="vibe-arcade-2026" data-year="2026" data-tags="web">
-            <a class="title" href="https://arcade.pirillo.com/" target="_blank" rel="noopener noreferrer">Vibe Arcade</a>
-            <p class="meta"><span class="author">Chris Pirillo</span><span class="sep"></span><span class="year">2026</span></p>
-            <p class="note">A shelf of small browser games, built fast and playable in a tab.</p>
-          </li>
-        </ul>
-
-        <p class="empty" id="empty" hidden>
-          Nothing matches that. <button class="tag-btn" type="button" id="reset">clear filters</button>
-        </p>
+    <div class="hero">
+      <div>
+        <p class="eyebrow mono">indexless / studio</p>
+        <p class="statement">Design<br />&amp; photography<span>.</span></p>
       </div>
+
+      <ol class="toc">
+        <li><a href="#design"><span class="n">01</span><span>Design</span><span>21</span></a></li>
+        <li><a href="#projects"><span class="n">02</span><span>Projects</span><span>03</span></a></li>
+        <li><a href="#photo"><span class="n">03</span><span>Photo</span><span>12</span></a></li>
+        <li><a href="/library/"><span class="n">04</span><span>Library</span><span>→</span></a></li>
+      </ol>
+    </div>
+
+    <main>
+      <section id="design" aria-labelledby="design-h">
+        <h2 class="sec-head" id="design-h"><span class="n">01</span><span>Design</span><span class="count">21 works</span></h2>
+        <div class="grid grid-design" data-gallery="design">
+          <a class="tile" href="/work/design/shifter.webp" data-title="Shifter" data-kind="EP cover"><img src="/work/design/sm/shifter.webp" alt="Shifter EP cover: stepped blocks of grainy violet and blue texture cut into pale cyan" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Shifter</span></span></a>
+          <a class="tile" href="/work/design/city.webp" data-title="Poster" data-kind="Artwork"><img src="/work/design/sm/city.webp" alt="Poster artwork of a city skyline in magenta, cyan, green and red color blocks" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Poster</span></span></a>
+          <a class="tile" href="/work/design/highwater.webp" data-title="Highwater" data-kind="Single cover, WOLFMANWOOF"><img src="/work/design/sm/highwater.webp" alt="Highwater single cover for WOLFMANWOOF: a skeleton in jagged neon pink, green and blue on black" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Highwater</span></span></a>
+          <a class="tile fit" href="/work/design/six-year-journey.webp" data-title="A Six Year Journey of Visuals" data-kind="Book cover"><img src="/work/design/sm/six-year-journey.webp" alt="Book cover: A Six Year Journey of Visuals" width="1707" height="2560" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>A Six Year Journey of Visuals</span></span></a>
+          <a class="tile" href="/work/design/latency.webp" data-title="Latency" data-kind="Single cover, WOLFMANWOOF"><img src="/work/design/sm/latency.webp" alt="Latency single cover for WOLFMANWOOF: blue ocean water sliced into offset vertical strips" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Latency</span></span></a>
+          <a class="tile" href="/work/design/love-you.webp" data-title="Love You" data-kind="Single cover, WOLFMANWOOF"><img src="/work/design/sm/love-you.webp" alt="Love You single cover for WOLFMANWOOF: glowing red clouds between a black sky and gray mist" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Love You</span></span></a>
+          <a class="tile" href="/work/design/woofer.webp" data-title="Cover artwork" data-kind="Cover"><img src="/work/design/sm/woofer.webp" alt="Cover artwork of a cracked speaker cone lit ultraviolet purple and pink on black" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span><span>Cover artwork</span></span></a>
+          <a class="tile" href="/work/design/silhouettes.webp" data-title="Concept" data-kind="Artwork"><img src="/work/design/sm/silhouettes.webp" alt="Concept artwork of three blurred dark silhouettes on white" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span><span>Concept</span></span></a>
+          <a class="tile" href="/work/design/medium.webp" data-title="Medium" data-kind="Artwork"><img src="/work/design/sm/medium.webp" alt="Medium artwork: overlapping tilted planes of magenta, red and deep violet spectrogram lines" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span><span>Medium</span></span></a>
+          <a class="tile" href="/work/design/new-dark-paradise.webp" data-title="New Dark Paradise" data-kind="Artwork"><img src="/work/design/sm/new-dark-paradise.webp" alt="New Dark Paradise artwork: a chrome lighter with a stylized flame and a city skyline" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">10</span><span>New Dark Paradise</span></span></a>
+          <a class="tile" href="/work/design/vinyl.webp" data-title="Record design" data-kind="Vinyl"><img src="/work/design/sm/vinyl.webp" alt="Vinyl record design: a black-and-white photo on the center label of a person in sunglasses in an old convertible" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">11</span><span>Record design</span></span></a>
+          <a class="tile" href="/work/design/working-title.webp" data-title="Working Title" data-kind="Artwork"><img src="/work/design/sm/working-title.webp" alt="Working Title artwork: a blurred, hand-colored crowd in hats with one man in a pale coat looking back" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">12</span><span>Working Title</span></span></a>
+          <a class="tile" href="/work/design/perception-perhaps.webp" data-title="Perception Perhaps" data-kind="Album art"><img src="/work/design/sm/perception-perhaps.webp" alt="Perception Perhaps album art: an iridescent pink and teal sky with star trails" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">13</span><span>Perception Perhaps</span></span></a>
+          <a class="tile fit" href="/work/design/design-and-art.webp" data-title="Design &amp; Art" data-kind="Book cover"><img src="/work/design/sm/design-and-art.webp" alt="Design and Art book cover spread" width="1920" height="1194" loading="lazy" decoding="async"><span class="cap mono"><span class="n">14</span><span>Design &amp; Art</span></span></a>
+          <a class="tile" href="/work/design/spheres.webp" data-title="Cover artwork" data-kind="Cover"><img src="/work/design/sm/spheres.webp" alt="Cover artwork of two pale, patterned spheres at the edges of a black field" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">15</span><span>Cover artwork</span></span></a>
+          <a class="tile" href="/work/design/rainbow.webp" data-title="Artwork" data-kind="Artwork"><img src="/work/design/sm/rainbow.webp" alt="Artwork of a rainbow over a mountain in pink and teal false color" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">16</span><span>Artwork</span></span></a>
+          <a class="tile" href="/work/design/moonrise.webp" data-title="Moonrise" data-kind="EP cover, WOLFMANWOOF"><img src="/work/design/sm/moonrise.webp" alt="Moonrise EP cover for WOLFMANWOOF: blurred magenta, orange and green color with a woven grain" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">17</span><span>Moonrise</span></span></a>
+          <a class="tile" href="/work/design/diamond.webp" data-title="Collage" data-kind="Artwork"><img src="/work/design/sm/diamond.webp" alt="Diamond-pattern collage of many small colorful drawings" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">18</span><span>Collage</span></span></a>
+          <a class="tile" href="/work/design/voyager.webp" data-title="Artwork" data-kind="Artwork"><img src="/work/design/sm/voyager.webp" alt="Abstract artwork of a glowing pink star-shaped swirl on purple" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">19</span><span>Artwork</span></span></a>
+          <a class="tile" href="/work/design/distorted-text.webp" data-title="Cover artwork" data-kind="Cover"><img src="/work/design/sm/distorted-text.webp" alt="Cover artwork of distorted, glitched lines of text in black and white" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">20</span><span>Cover artwork</span></span></a>
+          <a class="tile" href="/work/design/first-take.webp" data-title="Album art" data-kind="Album art"><img src="/work/design/sm/first-take.webp" alt="Abstract album art of smeared blue, orange and magenta color" width="1920" height="1920" loading="lazy" decoding="async"><span class="cap mono"><span class="n">21</span><span>Album art</span></span></a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-h">
+        <h2 class="sec-head" id="projects-h"><span class="n">02</span><span>Projects</span><span class="count">18 frames</span></h2>
+
+        <article class="project" id="tunde">
+          <header class="project-head">
+            <h3>Tunde Adebimpe</h3>
+            <p class="credit">TV on the Radio</p>
+            <span class="mono count">06 frames</span>
+          </header>
+          <div class="grid grid-project" data-gallery="tunde">
+            <a class="tile" href="/work/projects/tunde-5.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-5.webp" alt="Tunde Adebimpe in glasses and a black shirt, palms behind him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-16.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-16.webp" alt="Black-and-white portrait of Tunde Adebimpe against a white wall" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-6.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-6.webp" alt="Tunde Adebimpe in profile against a green hedge" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-18.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-18.webp" alt="Black-and-white portrait of Tunde Adebimpe among palm fronds" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-14.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-14.webp" alt="Tunde Adebimpe with his arms crossed in a narrow passage between walls" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-30.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-30.webp" alt="Black-and-white portrait of Tunde Adebimpe leaning on a wall with his arms crossed" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Tunde Adebimpe</span></span></a>
+          </div>
+        </article>
+
+        <article class="project" id="croz">
+          <header class="project-head">
+            <h3>Croz Boyce</h3>
+            <p class="credit">Avey Tare &amp; Geologist of Animal Collective</p>
+            <span class="mono count">03 frames</span>
+          </header>
+          <div class="grid grid-project" data-gallery="croz">
+            <a class="tile" href="/work/projects/croz-1.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-1.webp" alt="Croz Boyce performing in a garden, seen through tree branches" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Croz Boyce</span></span></a>
+            <a class="tile" href="/work/projects/croz-2.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-2.webp" alt="Croz Boyce performing for a seated crowd in a garden" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Croz Boyce</span></span></a>
+            <a class="tile" href="/work/projects/croz-3.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-3.webp" alt="Croz Boyce at their equipment in a garden, framed by trees" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Croz Boyce</span></span></a>
+          </div>
+        </article>
+
+        <article class="project" id="goodan">
+          <header class="project-head">
+            <h3>Charles Goodan</h3>
+            <p class="credit">Grammy Award-winning producer</p>
+            <span class="mono count">09 frames</span>
+          </header>
+          <div class="grid grid-project" data-gallery="goodan">
+            <a class="tile" href="/work/projects/goodan-31.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-31.webp" alt="Charles Goodan turning toward the camera from a synth in his studio, racks of gear around him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-105.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-105.webp" alt="Black-and-white photo of Charles Goodan leaning back in his chair, hands behind his head, facing the studio window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-37.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-37.webp" alt="Charles Goodan at the mixing console in his studio" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-68-2.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-68-2.webp" alt="Black-and-white view into Charles Goodan&#x27;s studio through an interior window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-11.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-11.webp" alt="Charles Goodan at his desk in a studio of gear racks, red curtains and an arched window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-bw-30.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-bw-30.webp" alt="Black-and-white, motion-blurred photo of Charles Goodan at the mixing console" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-6.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-6.webp" alt="Charles Goodan sitting in his chair facing the camera, surrounded by studio gear" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-bw-30-2.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-bw-30-2.webp" alt="Black-and-white overhead view of Charles Goodan at his desk between keyboards, synths and studio monitors" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-17.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-17.webp" alt="Motion-blurred photo of Charles Goodan at his console among glowing equipment lights" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span><span>Charles Goodan</span></span></a>
+          </div>
+        </article>
+      </section>
+
+      <section id="photo" aria-labelledby="photo-h">
+        <h2 class="sec-head" id="photo-h"><span class="n">03</span><span>Photo</span><span class="count">Digital &amp; film</span></h2>
+        <div class="grid grid-photo" data-gallery="photo">
+          <a class="tile tile-photo" href="/work/photo/d1.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d1.webp" alt="Woman in a light blue slip dress standing in a lake at dusk, a city skyline on the horizon" width="1920" height="1281" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a1.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a1.webp" alt="Film photo of stacks of painted TV sets beside a desert road under a blue sky" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d3.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d3.webp" alt="Sunbeams cutting across a mountain valley" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a2.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a2.webp" alt="Black-and-white film portrait of a woman with braids holding a camera, leaning on a stone doorway" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d2.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d2.webp" alt="Legs dangling over a rooftop edge above a downtown skyline at dusk" width="1707" height="2560" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a3.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a3.webp" alt="Film photo of mountain ridges rising through low clouds at dusk" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d4.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d4.webp" alt="Close portrait of a woman with hoop earrings in warm low light, hand at her chin" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a4.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a4.webp" alt="Film photo of a man in a white rash guard in profile on a rocky shore, a green island behind him" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d5.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d5.webp" alt="Red and orange sunset clouds over the ocean" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a5.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a5.webp" alt="Black-and-white film photo of a concrete building with crisscrossing open stairways" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">10</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d6.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d6.webp" alt="Man with a mustache in a plaid shirt on a bridge above rail yards" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">11</span><span>Digital</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a6.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a6.webp" alt="Film photo of Joshua trees and boulders in the desert" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">12</span><span>Film</span></span></a>
+        </div>
+      </section>
+
+      <section aria-label="Library">
+        <a class="to-library" href="/library/">
+          <span class="n mono">04</span>
+          <strong>The library</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+          <p>Technical documents, research papers and other cultural artifacts on data and networks.</p>
+        </a>
+      </section>
     </main>
 
     <footer>
-      <span class="footer-left">
-        <span>© <span data-yr>2026</span> indexless</span>
+      <span>© <span data-yr>2026</span> indexless</span>
+      <span class="links">
+        <a href="/library/">library</a>
+        <a href="mailto:hello@indexless.net">hello@indexless.net</a>
       </span>
-      <span><a href="mailto:hello@indexless.net">hello@indexless.net</a></span>
     </footer>
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+      <div class="lb-bar">
+        <span id="lb-count"></span>
+        <button class="lb-btn" type="button" id="lb-close" aria-label="Close">close ✕</button>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" alt="" />
+        <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><polyline points="15,4 7,12 15,20" /></svg>
+        </button>
+        <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><polyline points="9,4 17,12 9,20" /></svg>
+        </button>
+      </div>
+      <p class="lb-cap" id="lb-cap"></p>
+    </div>
 
     <script>
       (function () {
         'use strict';
 
-        var root = document.documentElement;
-
-        /* ---------- theme ---------- */
-
-        var toggle = document.getElementById('theme-toggle');
-
-        function syncToggle() {
-          var light = root.classList.contains('light');
-          toggle.setAttribute('aria-pressed', String(light));
-          toggle.setAttribute(
-            'aria-label',
-            light ? 'Switch to dark theme' : 'Switch to light theme'
-          );
-        }
-
-        toggle.addEventListener('click', function () {
-          var light = root.classList.toggle('light');
-          try {
-            localStorage.setItem('indexless-theme', light ? 'light' : 'dark');
-          } catch (e) {}
-          syncToggle();
+        document.querySelectorAll('[data-yr]').forEach(function (n) {
+          n.textContent = new Date().getFullYear();
         });
 
-        syncToggle();
+        /* ---------- fade tiles in as they load ---------- */
 
-        /* ---------- entry index ---------- */
-
-        var list = document.getElementById('entries');
-        var entries = Array.prototype.slice.call(
-          list.querySelectorAll('.entry')
-        );
-        var search = document.getElementById('search');
-        var sortSel = document.getElementById('sort');
-        var tagbar = document.getElementById('tagbar');
-        var countEl = document.getElementById('count');
-        var emptyEl = document.getElementById('empty');
-
-        var FILETYPE = { pdf: 'PDF' };
-
-        var HOST_ALIAS = {
-          'static.googleusercontent.com': 'research.google.com',
-          'acrobat.adobe.com': 'c2pa.org',
-          'proceedings.neurips.cc': 'neurips.cc'
-        };
-
-        function hostOf(href) {
-          try {
-            var h = new URL(href).hostname.replace(/^www\./, '');
-            return HOST_ALIAS[h] || h;
-          } catch (e) {
-            return '';
+        document.querySelectorAll('.tile img').forEach(function (img) {
+          function show() { img.classList.add('in'); }
+          if (img.complete && img.naturalWidth) show();
+          else {
+            img.addEventListener('load', show);
+            img.addEventListener('error', show);
           }
+        });
+
+        /* ---------- lightbox: steps through the gallery the tile is in ---------- */
+
+        var lb = document.getElementById('lb');
+        var lbImg = document.getElementById('lb-img');
+        var lbCap = document.getElementById('lb-cap');
+        var lbCount = document.getElementById('lb-count');
+        var items = [];
+        var at = 0;
+        var opener = null;
+
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+        function preload(i) {
+          var t = items[(i + items.length) % items.length];
+          if (t) { var p = new Image(); p.src = t.href; }
         }
 
-        function filetypeOf(href) {
-          var m = /\.([a-z0-9]{2,4})(?:[?#]|$)/i.exec(
-            href.split('#')[0].split('?')[0]
-          );
-          return m ? FILETYPE[m[1].toLowerCase()] || '' : '';
-        }
-
-        var tagCounts = Object.create(null);
-
-        var index = entries.map(function (el, i) {
-          var a = el.querySelector('.title');
-          var meta = el.querySelector('.meta');
-          var note = el.querySelector('.note');
-          var tags = (el.dataset.tags || '').split(/\s+/).filter(Boolean);
-          var host = hostOf(a.href);
-          var ft = filetypeOf(a.href);
-
-          if (host) {
-            meta.appendChild(el0('span', 'sep'));
-            meta.appendChild(el0('span', 'src', host));
-          }
-          if (ft) {
-            meta.appendChild(el0('span', 'ft', ft));
-          }
-          tags.forEach(function (t) {
-            tagCounts[t] = (tagCounts[t] || 0) + 1;
-            var b = el0('button', 'tag-inline', '#' + t);
-            b.type = 'button';
-            b.dataset.tag = t;
-            meta.appendChild(b);
+        function show(i) {
+          at = (i + items.length) % items.length;
+          var t = items[at];
+          var img = t.querySelector('img');
+          var next = new Image();
+          next.src = t.href;
+          lbImg.classList.add('swap');
+          (next.decode ? next.decode() : Promise.resolve()).catch(function () {}).then(function () {
+            lbImg.src = t.href;
+            lbImg.alt = img.alt;
+            lbImg.classList.remove('swap');
           });
-          var pl = el0('a', 'plink', '¶');
-          pl.href = '#' + el.id;
-          pl.setAttribute('aria-label', 'Link to this entry');
-          meta.appendChild(pl);
-
-          return {
-            el: el,
-            order: i,
-            year: parseInt(el.dataset.year, 10) || 0,
-            title: a.textContent.trim(),
-            tags: tags,
-            haystack: [
-              a.textContent,
-              meta.textContent,
-              note ? note.textContent : '',
-              tags.join(' '),
-              host
-            ]
-              .join(' ')
-              .toLowerCase()
-          };
-        });
-
-        function el0(tag, cls, text) {
-          var n = document.createElement(tag);
-          n.className = cls;
-          if (text != null) n.textContent = text;
-          return n;
+          var kind = t.dataset.kind;
+          var title = t.dataset.title;
+          lbCap.innerHTML = '';
+          var s = document.createElement('strong');
+          s.innerHTML = title;
+          lbCap.appendChild(s);
+          if (kind && kind !== s.textContent) lbCap.appendChild(document.createTextNode(' — ' + kind));
+          lbCount.textContent = pad(at + 1) + ' / ' + pad(items.length);
+          preload(at + 1);
+          preload(at - 1);
         }
 
-        /* ---------- tag bar ---------- */
-
-        var activeTag = '';
-
-        Object.keys(tagCounts)
-          .sort(function (a, b) {
-            return tagCounts[b] - tagCounts[a] || a.localeCompare(b);
-          })
-          .forEach(function (t) {
-            var b = el0('button', 'tag-btn', t + ' ' + tagCounts[t]);
-            b.type = 'button';
-            b.dataset.tag = t;
-            b.setAttribute('aria-pressed', 'false');
-            tagbar.appendChild(b);
-          });
-
-        function setTag(t) {
-          activeTag = activeTag === t ? '' : t;
-          Array.prototype.forEach.call(
-            tagbar.querySelectorAll('.tag-btn'),
-            function (b) {
-              b.setAttribute(
-                'aria-pressed',
-                String(b.dataset.tag === activeTag)
-              );
-            }
-          );
-          apply();
+        function open(tile) {
+          items = Array.prototype.slice.call(tile.closest('[data-gallery]').querySelectorAll('.tile'));
+          opener = tile;
+          show(items.indexOf(tile));
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.documentElement.style.overflow = 'hidden';
+          document.getElementById('lb-close').focus();
         }
 
-        tagbar.addEventListener('click', function (e) {
-          var b = e.target.closest('.tag-btn');
-          if (b) setTag(b.dataset.tag);
-        });
+        function close() {
+          lb.classList.remove('open');
+          lb.setAttribute('aria-hidden', 'true');
+          document.documentElement.style.overflow = '';
+          if (opener) opener.focus({ preventScroll: true });
+        }
 
-        list.addEventListener('click', function (e) {
-          var b = e.target.closest('.tag-inline');
-          if (!b) return;
+        document.addEventListener('click', function (e) {
+          var tile = e.target.closest('.tile');
+          if (!tile || e.metaKey || e.ctrlKey || e.shiftKey) return;
           e.preventDefault();
-          setTag(b.dataset.tag);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          open(tile);
         });
 
-        /* ---------- filter + sort ---------- */
+        document.getElementById('lb-close').addEventListener('click', close);
+        document.getElementById('lb-prev').addEventListener('click', function () { show(at - 1); });
+        document.getElementById('lb-next').addEventListener('click', function () { show(at + 1); });
 
-        var sorters = {
-          curated: function (a, b) {
-            return a.order - b.order;
-          },
-          newest: function (a, b) {
-            return (b.year || -1) - (a.year || -1) || a.order - b.order;
-          },
-          oldest: function (a, b) {
-            return (
-              (a.year || 1e4) - (b.year || 1e4) || a.order - b.order
-            );
-          },
-          title: function (a, b) {
-            return a.title.localeCompare(b.title);
-          }
-        };
-
-        function apply() {
-          var q = search.value.trim().toLowerCase();
-          var terms = q ? q.split(/\s+/) : [];
-          var shown = 0;
-
-          index.forEach(function (item) {
-            var ok =
-              (!activeTag || item.tags.indexOf(activeTag) !== -1) &&
-              terms.every(function (t) {
-                return item.haystack.indexOf(t) !== -1;
-              });
-            item.el.hidden = !ok;
-            if (ok) shown++;
-          });
-
-          var sorted = index.slice().sort(sorters[sortSel.value]);
-          var frag = document.createDocumentFragment();
-          sorted.forEach(function (item) {
-            frag.appendChild(item.el);
-          });
-          list.appendChild(frag);
-          if (current && current.hidden) setCurrent(null);
-
-          countEl.textContent =
-            shown === index.length
-              ? index.length + ' documents'
-              : shown + ' of ' + index.length + ' documents';
-          emptyEl.hidden = shown !== 0;
-
-          syncUrl(q);
-        }
-
-        /* ---------- url state ---------- */
-
-        function syncUrl(q) {
-          var p = new URLSearchParams();
-          if (q) p.set('q', q);
-          if (activeTag) p.set('t', activeTag);
-          if (sortSel.value !== 'curated') p.set('sort', sortSel.value);
-          var s = p.toString();
-          /* replaceState throws on file:// and data: URLs. */
-          try {
-            history.replaceState(
-              null, '', (s ? '?' + s : location.pathname) + location.hash
-            );
-          } catch (e) {}
-        }
-
-        function readUrl() {
-          var p = new URLSearchParams(location.search);
-          search.value = p.get('q') || '';
-          var t = p.get('t');
-          if (t && tagCounts[t]) {
-            activeTag = t;
-            var b = tagbar.querySelector('[data-tag="' + t + '"]');
-            if (b) b.setAttribute('aria-pressed', 'true');
-          }
-          var s = p.get('sort');
-          if (s && sorters[s]) sortSel.value = s;
-        }
-
-        /* ---------- keyboard cursor + random ---------- */
-
-        var current = null;
-
-        function visible() {
-          return Array.prototype.slice.call(
-            list.querySelectorAll('.entry:not([hidden])')
-          );
-        }
-
-        function setCurrent(el, scroll) {
-          if (current) current.classList.remove('is-current');
-          current = el || null;
-          if (!current) return;
-          current.classList.add('is-current');
-          if (scroll) {
-            current.scrollIntoView({ block: scroll, behavior: 'smooth' });
-          }
-        }
-
-        function step(dir) {
-          var v = visible();
-          if (!v.length) return;
-          var i = current ? v.indexOf(current) : -1;
-          i = i < 0 ? (dir > 0 ? 0 : v.length - 1) : i + dir;
-          if (i < 0 || i >= v.length) return;
-          setCurrent(v[i], 'nearest');
-        }
-
-        document.getElementById('random').addEventListener('click', function () {
-          var v = visible();
-          if (!v.length) return;
-          var pick;
-          do { pick = v[Math.floor(Math.random() * v.length)]; }
-          while (v.length > 1 && pick === current);
-          setCurrent(pick, 'center');
-        });
-
-        list.addEventListener('click', function (e) {
-          var li = e.target.closest('.entry');
-          if (li && e.target.closest('.plink')) setCurrent(li);
-        });
-
-        /* ---------- wiring ---------- */
-
-        search.addEventListener('input', apply);
-        sortSel.addEventListener('change', apply);
-
-        document.getElementById('reset').addEventListener('click', function () {
-          search.value = '';
-          if (activeTag) setTag(activeTag);
-          else apply();
-          search.focus();
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb || e.target.classList.contains('lb-stage')) close();
         });
 
         document.addEventListener('keydown', function (e) {
-          var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(
-            document.activeElement.tagName
-          );
-          if (e.metaKey || e.ctrlKey || e.altKey) return;
-          if (typing) {
-            if (e.key === 'Escape') {
-              search.value = '';
-              apply();
-              search.blur();
-            }
-            return;
-          }
-          switch (e.key) {
-            case '/':
-              e.preventDefault();
-              search.focus();
-              search.select();
-              break;
-            case 'j':
-            case 'ArrowDown':
-              e.preventDefault();
-              step(1);
-              break;
-            case 'k':
-            case 'ArrowUp':
-              e.preventDefault();
-              step(-1);
-              break;
-            case 'Enter':
-            case 'o':
-              if (current) current.querySelector('.title').click();
-              break;
-            case 'r':
-              document.getElementById('random').click();
-              break;
-            case 'Escape':
-              setCurrent(null);
-              break;
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') show(at - 1);
+          else if (e.key === 'ArrowRight') show(at + 1);
+          else if (e.key === 'Tab') {
+            var f = Array.prototype.slice.call(lb.querySelectorAll('button')).filter(function (b) {
+              return b.offsetParent !== null;
+            });
+            var i = f.indexOf(document.activeElement);
+            e.preventDefault();
+            f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
           }
         });
 
-        readUrl();
-        apply();
-
-        function focusHash() {
-          if (!location.hash) return;
-          var target = document.getElementById(location.hash.slice(1));
-          if (!target || !target.classList.contains('entry')) return;
-          if (target.hidden) {
-            search.value = '';
-            if (activeTag) setTag(activeTag); else apply();
-          }
-          setCurrent(target, 'center');
-        }
-
-        focusHash();
-        window.addEventListener('hashchange', focusHash);
-
-        /* ---------- structured data ---------- */
-
-        // the list rides on the page's own CollectionPage (mainEntity) instead of a second block
-        var ldEl = document.querySelector('script[type="application/ld+json"]');
-        try {
-          var page = JSON.parse(ldEl.textContent);
-          page.mainEntity = {
-            '@type': 'ItemList',
-            name: 'indexless: selected works',
-            numberOfItems: index.length,
-            itemListElement: index.map(function (item, i) {
-              var a = item.el.querySelector('.title');
-              var author = item.el.querySelector('.author');
-              var doc = { '@type': 'DigitalDocument', name: item.title, url: a.href };
-              if (/\.pdf($|[?#])/i.test(a.href)) doc.encodingFormat = 'application/pdf';
-              if (author) doc.author = author.textContent.trim();
-              if (item.year) doc.datePublished = String(item.year);
-              return { '@type': 'ListItem', position: i + 1, item: doc };
-            })
-          };
-          ldEl.textContent = JSON.stringify(page);
-        } catch (e) {}
+        var x0 = null;
+        lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+          x0 = null;
+        });
       })();
     </script>
-  <script>document.querySelectorAll("[data-yr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
-</body>
+  </body>
 </html>

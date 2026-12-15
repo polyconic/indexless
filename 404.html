@@ -11,7 +11,7 @@
     <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="theme-color" content="#000000" />
 
     <script type="speculationrules">
     {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/essays/*"}}]}, "eagerness": "moderate"}]}
@@ -31,7 +31,7 @@
 
     <style>
       :root {
-        --bg: rgb(30, 30, 30);
+        --bg: #000;
         --text: #ededea;
         --dim: #8b8b86;
         --faint: #5a5a56;
@@ -247,7 +247,7 @@
 
   <body>
     <header class="masthead">
-      <a class="back" href="/" title="Back to the library" aria-label="Back to the library">
+      <a class="back" href="/" title="Back to the studio" aria-label="Back to the studio">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -298,8 +298,8 @@
         Nothing is filed at <span class="code" id="path"></span>.
       </p>
       <p>
-        <a href="/">Back to the library</a>, or
-        <a href="/?q=" id="search-link">search it</a>.
+        <a href="/">Back to the studio</a>, or
+        <a href="/library/?q=" id="search-link">search the library</a>.
       </p>
     </main>
 
@@ -343,7 +343,7 @@
         guess = guess.replace(/[-_+]+/g, ' ').trim();
         if (guess) {
           document.getElementById('search-link').href =
-            '/?q=' + encodeURIComponent(guess);
+            '/library/?q=' + encodeURIComponent(guess);
         }
       })();
     </script>
