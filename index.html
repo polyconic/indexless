@@ -1169,7 +1169,7 @@
       }
 
       .mono {
-        font-family: var(--mono);
+        font-family: inherit;
       }
 
       .visually-hidden {
@@ -1223,7 +1223,7 @@
       }
 
       .ascii-static pre {
-        font-family: var(--mono);
+        font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
         font-size: clamp(3.4px, 0.62vw, 6.5px);
         line-height: 1.05;
         white-space: pre;
@@ -1248,7 +1248,7 @@
         align-items: center;
         min-height: 1.9rem;
         padding: 4px 8px;
-        font-family: var(--mono);
+        font-family: inherit;
         font-size: 0.72rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -1302,34 +1302,28 @@
         list-style: none;
         margin: 0;
         padding: 0;
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.06em;
+        font-family: inherit;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        min-width: 15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
       }
 
       .toc a {
-        display: grid;
-        grid-template-columns: 2.25rem 1fr auto;
-        padding: 0.55rem 0;
-        border-top: 1px solid var(--rule);
-        color: var(--dim);
+        color: #fff;
         text-decoration: none;
-        transition: color 0.15s ease, padding 0.25s ease;
+        transition: opacity 0.2s ease;
       }
 
-      .toc li:last-child a {
-        border-bottom: 1px solid var(--rule);
+      .toc:hover a {
+        opacity: 0.4;
       }
 
-      .toc a:hover {
-        color: var(--text);
-        padding-left: 0.4rem;
-      }
-
-      .toc .n {
-        color: var(--faint);
+      .toc a:hover,
+      .toc a:focus-visible {
+        opacity: 1;
       }
 
       /* ---------- sections ---------- */
@@ -1348,7 +1342,7 @@
         border-top: 1px solid var(--rule);
         font-size: 0.72rem;
         font-weight: 400;
-        font-family: var(--mono);
+        font-family: inherit;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -1532,7 +1526,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 0.75rem 2rem;
-        font-family: var(--mono);
+        font-family: inherit;
         font-size: 0.68rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -1573,7 +1567,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 1rem clamp(1rem, 3vw, 2rem);
-        font-family: var(--mono);
+        font-family: inherit;
         font-size: 0.68rem;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -1665,9 +1659,6 @@
           grid-template-columns: 1fr;
         }
 
-        .toc {
-          min-width: 0;
-        }
       }
 
       @media (max-width: 640px) {
@@ -1781,11 +1772,11 @@
         <h1 class="statement"><span class="visually-hidden">indexless studio: </span>Design<br />&amp; photography<span aria-hidden="true">.</span></h1>
       </div>
 
-      <ol class="toc">
-        <li><a href="#design"><span class="n">01</span><span>Design</span><span>21</span></a></li>
-        <li><a href="#projects"><span class="n">02</span><span>Projects</span><span>03</span></a></li>
-        <li><a href="#photo"><span class="n">03</span><span>Photo</span><span>12</span></a></li>
-      </ol>
+      <ul class="toc">
+        <li><a href="#design">Design</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#photo">Photo</a></li>
+      </ul>
     </div>
 
     <main>
