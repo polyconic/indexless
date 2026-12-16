@@ -1,6 +1,6 @@
 # indexless
 
-A library of shit I find cool.
+design studio, by ge
 
 ## Contact
 
