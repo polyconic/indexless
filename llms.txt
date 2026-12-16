@@ -14,3 +14,7 @@ Contact: hello@indexless.net
 ## Library
 
 - [Library](https://indexless.net/library/): a curated reading list of technical documents, research papers and cultural artifacts, each with author, year, source and a one-line note. Topics: networks, systems, cryptography, machine learning, programming languages, mathematics, geospatial, government archives and the web. Entries link out to the original sources; indexless does not host copies. Every entry has a permalink (`/library/#id`) and the list can be filtered by URL (`/library/?q=term`, `/library/?t=tag`).
+
+## License
+
+- [License & usage](https://indexless.net/license/): all design and photography is © indexless, all rights reserved. To license an image or commission work, email hello@indexless.net.
