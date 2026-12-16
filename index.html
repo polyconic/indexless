@@ -1308,6 +1308,7 @@
         text-transform: uppercase;
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 0.9rem;
       }
 
@@ -1317,13 +1318,9 @@
         transition: opacity 0.2s ease;
       }
 
-      .toc:hover a {
+      /* dim the others only while one word is actually under the pointer */
+      .toc:has(a:hover) a:not(:hover) {
         opacity: 0.4;
-      }
-
-      .toc a:hover,
-      .toc a:focus-visible {
-        opacity: 1;
       }
 
       /* ---------- sections ---------- */
