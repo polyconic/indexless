@@ -199,7 +199,7 @@
         line-height: 1;
         padding: 4px 10px;
         text-decoration: none;
-        transition: color 0.15s ease, border-color 0.15s ease;
+        transition: color 0.2s ease, border-color 0.2s ease;
         cursor: pointer;
       }
 
@@ -214,7 +214,7 @@
         text-transform: uppercase;
         color: var(--dim);
         text-decoration: none;
-        transition: color 0.15s ease;
+        transition: color 0.2s ease;
       }
 
       .nav-link:hover,
@@ -369,7 +369,7 @@
         text-decoration: underline 1px transparent;
         text-underline-offset: 0.3em;
         cursor: pointer;
-        transition: color 0.15s ease, text-decoration-color 0.15s ease;
+        transition: color 0.2s ease, text-decoration-color 0.2s ease;
       }
 
       .tag-btn:hover {
@@ -420,8 +420,7 @@
         box-shadow:
           inset 0 0 0 1px var(--card-edge),
           0 12px 32px -10px rgba(0, 0, 0, 0.45);
-        transition: background-color 0.2s ease, transform 0.2s ease,
-          box-shadow 0.2s ease;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       :root.light .entry {
@@ -432,7 +431,6 @@
 
       .entry:hover {
         background: var(--card-hover);
-        transform: translateY(-2px);
       }
 
       .entry.is-current {
@@ -451,16 +449,17 @@
         color: var(--text);
         font-size: 1rem;
         line-height: 1.45;
-        background-image: linear-gradient(var(--text), var(--text));
-        background-repeat: no-repeat;
-        background-position: 0 100%;
-        background-size: 0% 1px;
-        transition: background-size 0.25s ease;
+        transition: opacity 0.2s ease;
       }
 
-      .title:hover,
+      /* same as the portfolio's links: fade to half */
+      .title:hover {
+        opacity: 0.5;
+      }
+
       .title:focus-visible {
-        background-size: 100% 1px;
+        outline: 1px solid var(--text);
+        outline-offset: 3px;
       }
 
       .meta {
@@ -525,7 +524,7 @@
         border-radius: 4px;
         padding: 0.5rem 0.65rem;
         cursor: pointer;
-        transition: color 0.15s ease, border-color 0.15s ease;
+        transition: color 0.2s ease, border-color 0.2s ease;
       }
 
       .toolbtn:hover {
@@ -538,7 +537,7 @@
         text-decoration: none;
         margin-left: auto;
         opacity: 0;
-        transition: opacity 0.15s ease, color 0.15s ease;
+        transition: opacity 0.2s ease, color 0.2s ease;
       }
 
       .entry:hover .plink,
