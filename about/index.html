@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About | indexless studio</title>
+    <link rel="canonical" href="https://indexless.net/about/" />
+    <meta name="description" content="Indexless Studio is Gregor Egan, a designer and photographer in Los Angeles: record covers, album art, book design and photography." />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/indexfav.png" sizes="any" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:title" content="About | indexless studio" />
+    <meta property="og:description" content="Made by Gregor Egan in Los Angeles. Music and book design, and photography." />
+    <meta property="og:image" content="https://indexless.net/social.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="indexless" />
+    <meta property="og:url" content="https://indexless.net/about/" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About",
+      "url": "https://indexless.net/about/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://indexless.net/#gregor",
+        "name": "Gregor Egan",
+        "jobTitle": "Designer and photographer",
+        "homeLocation": { "@type": "Place", "name": "Los Angeles, California" },
+        "worksFor": { "@id": "https://indexless.net/#org" }
+      },
+      "isPartOf": { "@type": "WebSite", "@id": "https://indexless.net/#website", "name": "indexless", "url": "https://indexless.net/" },
+      "publisher": { "@type": "Organization", "@id": "https://indexless.net/#org", "name": "indexless", "url": "https://indexless.net/" }
+    }
+    </script>
+
+    <style>
+      :root {
+        --bg: #000;
+        --text: #ededed;
+        --dim: #8c8c8c;
+        --faint: #565656;
+        --rule: rgba(255, 255, 255, 0.12);
+        --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas,
+          'Liberation Mono', monospace;
+        color-scheme: dark;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 2.25rem clamp(1.25rem, 5vw, 5.5rem) 2rem;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :where(a):focus-visible {
+        outline: 1px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        font-family: inherit;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .top a,
+      footer a {
+        color: var(--dim);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .top a:hover,
+      footer a:hover,
+      main a:hover {
+        color: var(--text);
+      }
+
+      nav {
+        view-transition-name: site-nav;
+      }
+
+      main {
+        width: 100%;
+        max-width: 40rem;
+        margin: clamp(4rem, 16vh, 10rem) 0 4rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.25rem;
+        font-family: inherit;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      h1 {
+        margin: 0 0 2.5rem;
+        font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+        line-height: 0.95;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+      }
+
+      .lead {
+        margin: 0 0 3rem;
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        line-height: 1.5;
+        color: var(--dim);
+        max-width: 32rem;
+      }
+
+      .lead strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      dl {
+        margin: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      dl div {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        gap: 0.5rem 1.5rem;
+        padding: 1.1rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      dt {
+        font-family: inherit;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--faint);
+        padding-top: 0.2rem;
+      }
+
+      dd {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--dim);
+      }
+
+      dd strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      main a {
+        color: var(--text);
+        text-decoration: underline 1px;
+        text-underline-offset: 0.25em;
+      }
+
+      footer {
+        view-transition-name: site-footer;
+        margin-top: auto;
+        padding-top: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: inherit;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+
+      @media (max-width: 600px) {
+        dl div {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top">
+      <a href="/">← indexless</a>
+      <nav aria-label="Site"><a href="/">studio</a> &nbsp; <a href="/about/" aria-current="page">about</a></nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">indexless / about</p>
+      <h1>Indexless Studio</h1>
+
+      <p class="lead"><strong>Made by Gregor Egan in Los Angeles.</strong> Music and book design, along with photography.</p>
+
+      <dl>
+        <div>
+          <dt>Design</dt>
+          <dd>Record covers, single and EP art, album art, books.</dd>
+        </div>
+        <div>
+          <dt>Photo</dt>
+          <dd>Portraits. Digital and film.</dd>
+        </div>
+        <div>
+          <dt>Work</dt>
+          <dd><a href="/#design">Design</a> &nbsp; <a href="/#projects">Projects</a> &nbsp; <a href="/#photo">Photo</a></dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd>For commissions and licensing: <a href="mailto:hello@indexless.net">hello@indexless.net</a></dd>
+        </div>
+      </dl>
+    </main>
+
+    <footer>
+      <span>© <span data-yr>2026</span> indexless</span>
+      <a href="mailto:hello@indexless.net">hello@indexless.net</a>
+    </footer>
+
+    <script>document.querySelectorAll('[data-yr]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+  </body>
+</html>

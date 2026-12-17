@@ -1,6 +1,8 @@
 # indexless
 
-> indexless is a design and photography studio: record covers, album art and book design, portraits of musicians, and digital and film photography. The site also keeps a small curated library of technical documents and research papers on data, networks and computing. Static pages, no tracking, no accounts.
+> indexless is a design and photography studio: record covers, album art and book design, portraits, and digital and film photography. The site also keeps a small curated library of technical documents and research papers on data, networks and computing. Static pages, no tracking, no accounts.
+
+Made by Gregor Egan, a designer and photographer in Los Angeles.
 
 Contact: hello@indexless.net
 
@@ -10,6 +12,10 @@ Contact: hello@indexless.net
 - [Design](https://indexless.net/#design): 21 pieces. EP and single covers (Shifter; Highwater, Latency, Love You and Moonrise for WOLFMANWOOF), album art (Perception Perhaps), artwork (Medium, New Dark Paradise, Working Title), a record design, and two book covers (A Six Year Journey of Visuals; Design & Art).
 - [Projects](https://indexless.net/#projects): portrait and documentary sets with musicians. Tunde Adebimpe (TV on the Radio); Croz Boyce (Avey Tare & Geologist of Animal Collective), performing outdoors in a garden; Charles Goodan (Grammy Award-winning producer), in his studio.
 - [Photo](https://indexless.net/#photo): digital and film photography, alternating: portraits, landscapes, desert, coast and city.
+
+## About
+
+- [About](https://indexless.net/about/): Indexless Studio is Gregor Egan in Los Angeles. Music and book design (record covers, single and EP art, album art, books) and photography (portraits, digital and film). Commissions and licensing: hello@indexless.net.
 
 ## Library
 
