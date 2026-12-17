@@ -699,6 +699,18 @@
           word-break: break-all;
         }
       }
+      /* nav words: always white; the one under the pointer inflates a touch
+         (the portfolio's bio-link motion: transform 0.25s ease) */
+      .nav-link {
+        color: var(--text);
+        transition: transform 0.25s ease;
+      }
+
+      @media (hover: hover) {
+        .nav-link:hover {
+          transform: scale(1.12);
+        }
+      }
     </style>
   </head>
 
