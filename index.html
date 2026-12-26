@@ -1210,7 +1210,7 @@
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
         gap: clamp(0.75rem, 2vw, 1.5rem);
-        margin-bottom: clamp(3rem, 12vh, 8rem);
+        margin-bottom: clamp(2rem, 5vh, 4rem);
       }
 
       .masthead-rule {
@@ -1285,11 +1285,11 @@
         grid-template-columns: 1fr auto;
         align-items: end;
         gap: 2rem 4rem;
-        margin-bottom: clamp(4rem, 14vh, 9rem);
+        margin-bottom: clamp(2rem, 5vh, 3.5rem);
       }
 
       .eyebrow {
-        margin: 0 0 1.25rem;
+        margin: 0 0 0.75rem;
         font-size: 0.7rem;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -1298,7 +1298,7 @@
 
       .statement {
         margin: 0;
-        font-size: clamp(2.4rem, 6.4vw, 6rem);
+        font-size: clamp(2.2rem, 4.8vw, 4.25rem);
         line-height: 0.95;
         font-weight: 500;
         letter-spacing: -0.045em;
@@ -1342,6 +1342,46 @@
         .toc a:hover {
           padding-left: 10px;
         }
+      }
+
+      /* ---------- scroll cue: desktop only, in the right margin, gone once you move ---------- */
+
+      .cue {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        right: clamp(0.6rem, 1.8vw, 1.75rem);
+        bottom: 2rem;
+        z-index: 4;
+        padding: 0.25rem;
+        transition: opacity 0.3s ease, visibility 0s;
+      }
+
+      /* two chevrons that light one after the other */
+      .cue i {
+        width: 12px;
+        height: 12px;
+        border-right: 1px solid var(--text);
+        border-bottom: 1px solid var(--text);
+        transform: rotate(45deg);
+        animation: cue 1.6s infinite;
+      }
+
+      .cue i + i {
+        animation-delay: 0.2s;
+      }
+
+      @keyframes cue {
+        0%, 100% { opacity: 0.15; }
+        40% { opacity: 1; }
+      }
+
+      .cue.gone {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
       }
 
       /* ---------- sections ---------- */
@@ -1419,11 +1459,6 @@
         padding: 0.85rem 0 0;
         font-size: 0.7rem;
         color: var(--dim);
-        gap: 0.9rem;
-      }
-
-      .piece .cap .t {
-        color: var(--text);
       }
 
       .piece .cap .n {
@@ -1609,7 +1644,8 @@
         inset: 0;
         z-index: 10;
         display: grid;
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto 1fr;
+        padding-bottom: clamp(1rem, 4vh, 2.5rem);
         background: #000;
         opacity: 0;
         visibility: hidden;
@@ -1671,8 +1707,7 @@
       }
 
       .lb.zoomed .lb-prev,
-      .lb.zoomed .lb-next,
-      .lb.zoomed .lb-cap {
+      .lb.zoomed .lb-next {
         opacity: 0;
         pointer-events: none;
       }
@@ -1722,19 +1757,6 @@
         height: 22px;
       }
 
-      .lb-cap {
-        transition: opacity 0.2s ease;
-        padding: 1rem clamp(1rem, 3vw, 2rem) 1.4rem;
-        font-size: 0.8rem;
-        color: var(--dim);
-        text-align: center;
-      }
-
-      .lb-cap strong {
-        color: var(--text);
-        font-weight: 500;
-      }
-
       @view-transition {
         navigation: auto;
       }
@@ -1743,12 +1765,22 @@
 
       @media (max-width: 1000px) {
 
+        .cue {
+          display: none;
+        }
+
         .grid-photo {
           columns: 2;
         }
 
         .hero {
           grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .toc {
+          flex-direction: row;
+          gap: 1.75rem;
         }
 
       }
@@ -1791,7 +1823,7 @@
 
       @media (max-width: 600px) {
         .masthead {
-          margin-bottom: 3rem;
+          margin-bottom: 2rem;
           row-gap: 1.25rem;
         }
 
@@ -1822,6 +1854,10 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
+        .cue i {
+          animation: none;
+        }
+
         *,
         *::before,
         *::after {
@@ -1894,31 +1930,33 @@
       </ul>
     </div>
 
+    <a class="cue" href="#design" aria-label="Scroll to the work"><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+
     <main>
       <section id="design" aria-labelledby="design-h">
         <h2 class="sec-head" id="design-h"><span class="n">01</span><span>Design</span><span class="count">21 works</span></h2>
         <div class="grid grid-design" data-gallery="design">
-          <a class="tile piece" href="/work/design/latency.webp" data-title="Latency" data-kind="Single cover, WOLFMANWOOF"><span class="frame"><img src="/work/design/sm/latency.webp" srcset="/work/design/sm/latency.webp 1000w, /work/design/latency.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Latency single cover for WOLFMANWOOF: blue ocean water sliced into offset vertical strips" width="1920" height="1920" fetchpriority="high" decoding="async"></span><span class="cap"><span class="n">01</span><span class="t">Latency</span><span class="k">Single cover, WOLFMANWOOF</span></span></a>
-          <a class="tile piece" href="/work/design/spheres.webp" data-title="Cover artwork" data-kind="Cover"><span class="frame"><img src="/work/design/sm/spheres.webp" srcset="/work/design/sm/spheres.webp 1000w, /work/design/spheres.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of two pale, patterned spheres at the edges of a black field" width="1920" height="1920" loading="eager" decoding="async"></span><span class="cap"><span class="n">02</span><span class="t">Cover artwork</span><span class="k">Cover</span></span></a>
-          <a class="tile piece" href="/work/design/rainbow.webp" data-title="Artwork" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/rainbow.webp" srcset="/work/design/sm/rainbow.webp 1000w, /work/design/rainbow.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Artwork of a rainbow over a mountain in pink and teal false color" width="1920" height="1920" loading="eager" decoding="async"></span><span class="cap"><span class="n">03</span><span class="t">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/moonrise.webp" data-title="Moonrise" data-kind="EP cover, WOLFMANWOOF"><span class="frame"><img src="/work/design/sm/moonrise.webp" srcset="/work/design/sm/moonrise.webp 1000w, /work/design/moonrise.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Moonrise EP cover for WOLFMANWOOF: blurred magenta, orange and green color with a woven grain" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">04</span><span class="t">Moonrise</span><span class="k">EP cover, WOLFMANWOOF</span></span></a>
-          <a class="tile piece" href="/work/design/diamond.webp" data-title="Collage" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/diamond.webp" srcset="/work/design/sm/diamond.webp 1000w, /work/design/diamond.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Diamond-pattern collage of many small colorful drawings" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">05</span><span class="t">Collage</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/city.webp" data-title="Poster" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/city.webp" srcset="/work/design/sm/city.webp 1000w, /work/design/city.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Poster artwork of a city skyline in magenta, cyan, green and red color blocks" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">06</span><span class="t">Poster</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/highwater.webp" data-title="Highwater" data-kind="Single cover, WOLFMANWOOF"><span class="frame"><img src="/work/design/sm/highwater.webp" srcset="/work/design/sm/highwater.webp 1000w, /work/design/highwater.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Highwater single cover for WOLFMANWOOF: a skeleton in jagged neon pink, green and blue on black" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">07</span><span class="t">Highwater</span><span class="k">Single cover, WOLFMANWOOF</span></span></a>
-          <a class="tile piece" href="/work/design/six-year-journey.webp" data-title="A Six Year Journey of Visuals" data-kind="Book cover"><span class="frame"><img src="/work/design/sm/six-year-journey.webp" srcset="/work/design/sm/six-year-journey.webp 1000w, /work/design/six-year-journey.webp 1707w" sizes="(max-width: 640px) 100vw, 60vw" alt="Book cover: A Six Year Journey of Visuals" width="1707" height="2560" loading="lazy" decoding="async"></span><span class="cap"><span class="n">08</span><span class="t">A Six Year Journey of Visuals</span><span class="k">Book cover</span></span></a>
-          <a class="tile piece" href="/work/design/shifter.webp" data-title="Shifter" data-kind="EP cover"><span class="frame"><img src="/work/design/sm/shifter.webp" srcset="/work/design/sm/shifter.webp 1000w, /work/design/shifter.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Shifter EP cover: stepped blocks of grainy violet and blue texture cut into pale cyan" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">09</span><span class="t">Shifter</span><span class="k">EP cover</span></span></a>
-          <a class="tile piece" href="/work/design/love-you.webp" data-title="Love You" data-kind="Single cover, WOLFMANWOOF"><span class="frame"><img src="/work/design/sm/love-you.webp" srcset="/work/design/sm/love-you.webp 1000w, /work/design/love-you.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Love You single cover for WOLFMANWOOF: glowing red clouds between a black sky and gray mist" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">10</span><span class="t">Love You</span><span class="k">Single cover, WOLFMANWOOF</span></span></a>
-          <a class="tile piece" href="/work/design/woofer.webp" data-title="Cover artwork" data-kind="Cover"><span class="frame"><img src="/work/design/sm/woofer.webp" srcset="/work/design/sm/woofer.webp 1000w, /work/design/woofer.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of a cracked speaker cone lit ultraviolet purple and pink on black" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">11</span><span class="t">Cover artwork</span><span class="k">Cover</span></span></a>
-          <a class="tile piece" href="/work/design/silhouettes.webp" data-title="Concept" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/silhouettes.webp" srcset="/work/design/sm/silhouettes.webp 1000w, /work/design/silhouettes.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Concept artwork of three blurred dark silhouettes on white" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">12</span><span class="t">Concept</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/medium.webp" data-title="Medium" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/medium.webp" srcset="/work/design/sm/medium.webp 1000w, /work/design/medium.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Medium artwork: overlapping tilted planes of magenta, red and deep violet spectrogram lines" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">13</span><span class="t">Medium</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/new-dark-paradise.webp" data-title="New Dark Paradise" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/new-dark-paradise.webp" srcset="/work/design/sm/new-dark-paradise.webp 1000w, /work/design/new-dark-paradise.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="New Dark Paradise artwork: a chrome lighter with a stylized flame and a city skyline" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">14</span><span class="t">New Dark Paradise</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/vinyl.webp" data-title="Record design" data-kind="Vinyl"><span class="frame"><img src="/work/design/sm/vinyl.webp" srcset="/work/design/sm/vinyl.webp 1000w, /work/design/vinyl.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Vinyl record design: a black-and-white photo on the center label of a person in sunglasses in an old convertible" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">15</span><span class="t">Record design</span><span class="k">Vinyl</span></span></a>
-          <a class="tile piece" href="/work/design/working-title.webp" data-title="Working Title" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/working-title.webp" srcset="/work/design/sm/working-title.webp 1000w, /work/design/working-title.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Working Title artwork: a blurred, hand-colored crowd in hats with one man in a pale coat looking back" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">16</span><span class="t">Working Title</span><span class="k">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/perception-perhaps.webp" data-title="Perception Perhaps" data-kind="Album art"><span class="frame"><img src="/work/design/sm/perception-perhaps.webp" srcset="/work/design/sm/perception-perhaps.webp 1000w, /work/design/perception-perhaps.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Perception Perhaps album art: an iridescent pink and teal sky with star trails" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">17</span><span class="t">Perception Perhaps</span><span class="k">Album art</span></span></a>
-          <a class="tile piece" href="/work/design/design-and-art.webp" data-title="Design &amp; Art" data-kind="Book cover"><span class="frame"><img src="/work/design/sm/design-and-art.webp" srcset="/work/design/sm/design-and-art.webp 1000w, /work/design/design-and-art.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Design and Art book cover spread" width="1920" height="1194" loading="lazy" decoding="async"></span><span class="cap"><span class="n">18</span><span class="t">Design &amp; Art</span><span class="k">Book cover</span></span></a>
-          <a class="tile piece" href="/work/design/voyager.webp" data-title="Artwork" data-kind="Artwork"><span class="frame"><img src="/work/design/sm/voyager.webp" srcset="/work/design/sm/voyager.webp 1000w, /work/design/voyager.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Abstract artwork of a glowing pink star-shaped swirl on purple" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">19</span><span class="t">Artwork</span></span></a>
-          <a class="tile piece" href="/work/design/distorted-text.webp" data-title="Cover artwork" data-kind="Cover"><span class="frame"><img src="/work/design/sm/distorted-text.webp" srcset="/work/design/sm/distorted-text.webp 1000w, /work/design/distorted-text.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of distorted, glitched lines of text in black and white" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">20</span><span class="t">Cover artwork</span><span class="k">Cover</span></span></a>
-          <a class="tile piece" href="/work/design/first-take.webp" data-title="Album art" data-kind="Album art"><span class="frame"><img src="/work/design/sm/first-take.webp" srcset="/work/design/sm/first-take.webp 1000w, /work/design/first-take.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Abstract album art of smeared blue, orange and magenta color" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">21</span><span class="t">Album art</span></span></a>
+          <a class="tile piece" href="/work/design/latency.webp"><span class="frame"><img src="/work/design/sm/latency.webp" srcset="/work/design/sm/latency.webp 1000w, /work/design/latency.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Latency single cover for WOLFMANWOOF: blue ocean water sliced into offset vertical strips" width="1920" height="1920" fetchpriority="high" decoding="async"></span><span class="cap"><span class="n">01</span></span></a>
+          <a class="tile piece" href="/work/design/spheres.webp"><span class="frame"><img src="/work/design/sm/spheres.webp" srcset="/work/design/sm/spheres.webp 1000w, /work/design/spheres.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of two pale, patterned spheres at the edges of a black field" width="1920" height="1920" loading="eager" decoding="async"></span><span class="cap"><span class="n">02</span></span></a>
+          <a class="tile piece" href="/work/design/rainbow.webp"><span class="frame"><img src="/work/design/sm/rainbow.webp" srcset="/work/design/sm/rainbow.webp 1000w, /work/design/rainbow.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Artwork of a rainbow over a mountain in pink and teal false color" width="1920" height="1920" loading="eager" decoding="async"></span><span class="cap"><span class="n">03</span></span></a>
+          <a class="tile piece" href="/work/design/moonrise.webp"><span class="frame"><img src="/work/design/sm/moonrise.webp" srcset="/work/design/sm/moonrise.webp 1000w, /work/design/moonrise.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Moonrise EP cover for WOLFMANWOOF: blurred magenta, orange and green color with a woven grain" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">04</span></span></a>
+          <a class="tile piece" href="/work/design/diamond.webp"><span class="frame"><img src="/work/design/sm/diamond.webp" srcset="/work/design/sm/diamond.webp 1000w, /work/design/diamond.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Diamond-pattern collage of many small colorful drawings" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">05</span></span></a>
+          <a class="tile piece" href="/work/design/city.webp"><span class="frame"><img src="/work/design/sm/city.webp" srcset="/work/design/sm/city.webp 1000w, /work/design/city.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Poster artwork of a city skyline in magenta, cyan, green and red color blocks" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">06</span></span></a>
+          <a class="tile piece" href="/work/design/highwater.webp"><span class="frame"><img src="/work/design/sm/highwater.webp" srcset="/work/design/sm/highwater.webp 1000w, /work/design/highwater.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Highwater single cover for WOLFMANWOOF: a skeleton in jagged neon pink, green and blue on black" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">07</span></span></a>
+          <a class="tile piece" href="/work/design/six-year-journey.webp"><span class="frame"><img src="/work/design/sm/six-year-journey.webp" srcset="/work/design/sm/six-year-journey.webp 1000w, /work/design/six-year-journey.webp 1707w" sizes="(max-width: 640px) 100vw, 60vw" alt="Book cover: A Six Year Journey of Visuals" width="1707" height="2560" loading="lazy" decoding="async"></span><span class="cap"><span class="n">08</span></span></a>
+          <a class="tile piece" href="/work/design/shifter.webp"><span class="frame"><img src="/work/design/sm/shifter.webp" srcset="/work/design/sm/shifter.webp 1000w, /work/design/shifter.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Shifter EP cover: stepped blocks of grainy violet and blue texture cut into pale cyan" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">09</span></span></a>
+          <a class="tile piece" href="/work/design/love-you.webp"><span class="frame"><img src="/work/design/sm/love-you.webp" srcset="/work/design/sm/love-you.webp 1000w, /work/design/love-you.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Love You single cover for WOLFMANWOOF: glowing red clouds between a black sky and gray mist" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">10</span></span></a>
+          <a class="tile piece" href="/work/design/woofer.webp"><span class="frame"><img src="/work/design/sm/woofer.webp" srcset="/work/design/sm/woofer.webp 1000w, /work/design/woofer.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of a cracked speaker cone lit ultraviolet purple and pink on black" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">11</span></span></a>
+          <a class="tile piece" href="/work/design/silhouettes.webp"><span class="frame"><img src="/work/design/sm/silhouettes.webp" srcset="/work/design/sm/silhouettes.webp 1000w, /work/design/silhouettes.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Concept artwork of three blurred dark silhouettes on white" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">12</span></span></a>
+          <a class="tile piece" href="/work/design/medium.webp"><span class="frame"><img src="/work/design/sm/medium.webp" srcset="/work/design/sm/medium.webp 1000w, /work/design/medium.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Medium artwork: overlapping tilted planes of magenta, red and deep violet spectrogram lines" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">13</span></span></a>
+          <a class="tile piece" href="/work/design/new-dark-paradise.webp"><span class="frame"><img src="/work/design/sm/new-dark-paradise.webp" srcset="/work/design/sm/new-dark-paradise.webp 1000w, /work/design/new-dark-paradise.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="New Dark Paradise artwork: a chrome lighter with a stylized flame and a city skyline" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">14</span></span></a>
+          <a class="tile piece" href="/work/design/vinyl.webp"><span class="frame"><img src="/work/design/sm/vinyl.webp" srcset="/work/design/sm/vinyl.webp 1000w, /work/design/vinyl.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Vinyl record design: a black-and-white photo on the center label of a person in sunglasses in an old convertible" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">15</span></span></a>
+          <a class="tile piece" href="/work/design/working-title.webp"><span class="frame"><img src="/work/design/sm/working-title.webp" srcset="/work/design/sm/working-title.webp 1000w, /work/design/working-title.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Working Title artwork: a blurred, hand-colored crowd in hats with one man in a pale coat looking back" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">16</span></span></a>
+          <a class="tile piece" href="/work/design/perception-perhaps.webp"><span class="frame"><img src="/work/design/sm/perception-perhaps.webp" srcset="/work/design/sm/perception-perhaps.webp 1000w, /work/design/perception-perhaps.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Perception Perhaps album art: an iridescent pink and teal sky with star trails" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">17</span></span></a>
+          <a class="tile piece" href="/work/design/design-and-art.webp"><span class="frame"><img src="/work/design/sm/design-and-art.webp" srcset="/work/design/sm/design-and-art.webp 1000w, /work/design/design-and-art.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Design and Art book cover spread" width="1920" height="1194" loading="lazy" decoding="async"></span><span class="cap"><span class="n">18</span></span></a>
+          <a class="tile piece" href="/work/design/voyager.webp"><span class="frame"><img src="/work/design/sm/voyager.webp" srcset="/work/design/sm/voyager.webp 1000w, /work/design/voyager.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Abstract artwork of a glowing pink star-shaped swirl on purple" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">19</span></span></a>
+          <a class="tile piece" href="/work/design/distorted-text.webp"><span class="frame"><img src="/work/design/sm/distorted-text.webp" srcset="/work/design/sm/distorted-text.webp 1000w, /work/design/distorted-text.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Cover artwork of distorted, glitched lines of text in black and white" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">20</span></span></a>
+          <a class="tile piece" href="/work/design/first-take.webp"><span class="frame"><img src="/work/design/sm/first-take.webp" srcset="/work/design/sm/first-take.webp 1000w, /work/design/first-take.webp 1920w" sizes="(max-width: 640px) 100vw, 60vw" alt="Abstract album art of smeared blue, orange and magenta color" width="1920" height="1920" loading="lazy" decoding="async"></span><span class="cap"><span class="n">21</span></span></a>
         </div>
       </section>
 
@@ -1932,12 +1970,12 @@
             <span class="mono count">06 frames</span>
           </header>
           <div class="grid grid-project" data-gallery="tunde">
-            <a class="tile" href="/work/projects/tunde-5.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-5.webp" alt="Tunde Adebimpe in glasses and a black shirt, palms behind him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Tunde Adebimpe</span></span></a>
-            <a class="tile" href="/work/projects/tunde-16.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-16.webp" alt="Black-and-white portrait of Tunde Adebimpe against a white wall" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Tunde Adebimpe</span></span></a>
-            <a class="tile" href="/work/projects/tunde-6.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-6.webp" alt="Tunde Adebimpe in profile against a green hedge" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Tunde Adebimpe</span></span></a>
-            <a class="tile" href="/work/projects/tunde-18.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-18.webp" alt="Black-and-white portrait of Tunde Adebimpe among palm fronds" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Tunde Adebimpe</span></span></a>
-            <a class="tile" href="/work/projects/tunde-14.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-14.webp" alt="Tunde Adebimpe with his arms crossed in a narrow passage between walls" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Tunde Adebimpe</span></span></a>
-            <a class="tile" href="/work/projects/tunde-30.webp" data-title="Tunde Adebimpe" data-kind="TV on the Radio"><img src="/work/projects/sm/tunde-30.webp" alt="Black-and-white portrait of Tunde Adebimpe leaning on a wall with his arms crossed" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Tunde Adebimpe</span></span></a>
+            <a class="tile" href="/work/projects/tunde-5.webp"><img src="/work/projects/sm/tunde-5.webp" alt="Tunde Adebimpe in glasses and a black shirt, palms behind him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span></span></a>
+            <a class="tile" href="/work/projects/tunde-16.webp"><img src="/work/projects/sm/tunde-16.webp" alt="Black-and-white portrait of Tunde Adebimpe against a white wall" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span></span></a>
+            <a class="tile" href="/work/projects/tunde-6.webp"><img src="/work/projects/sm/tunde-6.webp" alt="Tunde Adebimpe in profile against a green hedge" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span></span></a>
+            <a class="tile" href="/work/projects/tunde-18.webp"><img src="/work/projects/sm/tunde-18.webp" alt="Black-and-white portrait of Tunde Adebimpe among palm fronds" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span></span></a>
+            <a class="tile" href="/work/projects/tunde-14.webp"><img src="/work/projects/sm/tunde-14.webp" alt="Tunde Adebimpe with his arms crossed in a narrow passage between walls" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span></span></a>
+            <a class="tile" href="/work/projects/tunde-30.webp"><img src="/work/projects/sm/tunde-30.webp" alt="Black-and-white portrait of Tunde Adebimpe leaning on a wall with his arms crossed" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span></span></a>
           </div>
         </article>
 
@@ -1948,9 +1986,9 @@
             <span class="mono count">03 frames</span>
           </header>
           <div class="grid grid-project" data-gallery="croz">
-            <a class="tile" href="/work/projects/croz-1.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-1.webp" alt="Croz Boyce performing in a garden, seen through tree branches" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Croz Boyce</span></span></a>
-            <a class="tile" href="/work/projects/croz-2.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-2.webp" alt="Croz Boyce performing for a seated crowd in a garden" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Croz Boyce</span></span></a>
-            <a class="tile" href="/work/projects/croz-3.webp" data-title="Croz Boyce" data-kind="Avey Tare &amp; Geologist of Animal Collective"><img src="/work/projects/sm/croz-3.webp" alt="Croz Boyce at their equipment in a garden, framed by trees" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Croz Boyce</span></span></a>
+            <a class="tile" href="/work/projects/croz-1.webp"><img src="/work/projects/sm/croz-1.webp" alt="Croz Boyce performing in a garden, seen through tree branches" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span></span></a>
+            <a class="tile" href="/work/projects/croz-2.webp"><img src="/work/projects/sm/croz-2.webp" alt="Croz Boyce performing for a seated crowd in a garden" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span></span></a>
+            <a class="tile" href="/work/projects/croz-3.webp"><img src="/work/projects/sm/croz-3.webp" alt="Croz Boyce at their equipment in a garden, framed by trees" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span></span></a>
           </div>
         </article>
 
@@ -1961,15 +1999,15 @@
             <span class="mono count">09 frames</span>
           </header>
           <div class="grid grid-project" data-gallery="goodan">
-            <a class="tile" href="/work/projects/goodan-31.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-31.webp" alt="Charles Goodan turning toward the camera from a synth in his studio, racks of gear around him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-105.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-105.webp" alt="Black-and-white photo of Charles Goodan leaning back in his chair, hands behind his head, facing the studio window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-37.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-37.webp" alt="Charles Goodan at the mixing console in his studio" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-68-2.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-68-2.webp" alt="Black-and-white view into Charles Goodan&#x27;s studio through an interior window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-11.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-11.webp" alt="Charles Goodan at his desk in a studio of gear racks, red curtains and an arched window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-bw-30.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-bw-30.webp" alt="Black-and-white, motion-blurred photo of Charles Goodan at the mixing console" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-6.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-6.webp" alt="Charles Goodan sitting in his chair facing the camera, surrounded by studio gear" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-bw-30-2.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-bw-30-2.webp" alt="Black-and-white overhead view of Charles Goodan at his desk between keyboards, synths and studio monitors" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span><span>Charles Goodan</span></span></a>
-            <a class="tile" href="/work/projects/goodan-17.webp" data-title="Charles Goodan" data-kind="Grammy Award-winning producer"><img src="/work/projects/sm/goodan-17.webp" alt="Motion-blurred photo of Charles Goodan at his console among glowing equipment lights" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span><span>Charles Goodan</span></span></a>
+            <a class="tile" href="/work/projects/goodan-31.webp"><img src="/work/projects/sm/goodan-31.webp" alt="Charles Goodan turning toward the camera from a synth in his studio, racks of gear around him" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span></span></a>
+            <a class="tile" href="/work/projects/goodan-105.webp"><img src="/work/projects/sm/goodan-105.webp" alt="Black-and-white photo of Charles Goodan leaning back in his chair, hands behind his head, facing the studio window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span></span></a>
+            <a class="tile" href="/work/projects/goodan-37.webp"><img src="/work/projects/sm/goodan-37.webp" alt="Charles Goodan at the mixing console in his studio" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span></span></a>
+            <a class="tile" href="/work/projects/goodan-68-2.webp"><img src="/work/projects/sm/goodan-68-2.webp" alt="Black-and-white view into Charles Goodan&#x27;s studio through an interior window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span></span></a>
+            <a class="tile" href="/work/projects/goodan-11.webp"><img src="/work/projects/sm/goodan-11.webp" alt="Charles Goodan at his desk in a studio of gear racks, red curtains and an arched window" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span></span></a>
+            <a class="tile" href="/work/projects/goodan-bw-30.webp"><img src="/work/projects/sm/goodan-bw-30.webp" alt="Black-and-white, motion-blurred photo of Charles Goodan at the mixing console" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span></span></a>
+            <a class="tile" href="/work/projects/goodan-6.webp"><img src="/work/projects/sm/goodan-6.webp" alt="Charles Goodan sitting in his chair facing the camera, surrounded by studio gear" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span></span></a>
+            <a class="tile" href="/work/projects/goodan-bw-30-2.webp"><img src="/work/projects/sm/goodan-bw-30-2.webp" alt="Black-and-white overhead view of Charles Goodan at his desk between keyboards, synths and studio monitors" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span></span></a>
+            <a class="tile" href="/work/projects/goodan-17.webp"><img src="/work/projects/sm/goodan-17.webp" alt="Motion-blurred photo of Charles Goodan at his console among glowing equipment lights" width="2560" height="1707" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span></span></a>
           </div>
         </article>
       </section>
@@ -1977,18 +2015,18 @@
       <section id="photo" aria-labelledby="photo-h">
         <h2 class="sec-head" id="photo-h"><span class="n">03</span><span>Photo</span><span class="count">Digital &amp; film</span></h2>
         <div class="grid grid-photo" data-gallery="photo">
-          <a class="tile tile-photo" href="/work/photo/d1.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d1.webp" alt="Woman in a light blue slip dress standing in a lake at dusk, a city skyline on the horizon" width="1920" height="1281" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a1.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a1.webp" alt="Film photo of stacks of painted TV sets beside a desert road under a blue sky" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span><span>Film</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/d3.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d3.webp" alt="Sunbeams cutting across a mountain valley" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a2.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a2.webp" alt="Black-and-white film portrait of a woman with braids holding a camera, leaning on a stone doorway" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span><span>Film</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/d2.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d2.webp" alt="Legs dangling over a rooftop edge above a downtown skyline at dusk" width="1707" height="2560" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a3.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a3.webp" alt="Film photo of mountain ridges rising through low clouds at dusk" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span><span>Film</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/d4.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d4.webp" alt="Close portrait of a woman with hoop earrings in warm low light, hand at her chin" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a4.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a4.webp" alt="Film photo of a man in a white rash guard in profile on a rocky shore, a green island behind him" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span><span>Film</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/d5.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d5.webp" alt="Red and orange sunset clouds over the ocean" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a5.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a5.webp" alt="Black-and-white film photo of a concrete building with crisscrossing open stairways" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">10</span><span>Film</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/d6.webp" data-title="Digital" data-kind="Digital"><img src="/work/photo/sm/d6.webp" alt="Man with a mustache in a plaid shirt on a bridge above rail yards" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">11</span><span>Digital</span></span></a>
-          <a class="tile tile-photo" href="/work/photo/a6.webp" data-title="Film" data-kind="Film"><img src="/work/photo/sm/a6.webp" alt="Film photo of Joshua trees and boulders in the desert" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">12</span><span>Film</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d1.webp"><img src="/work/photo/sm/d1.webp" alt="Woman in a light blue slip dress standing in a lake at dusk, a city skyline on the horizon" width="1920" height="1281" loading="lazy" decoding="async"><span class="cap mono"><span class="n">01</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a1.webp"><img src="/work/photo/sm/a1.webp" alt="Film photo of stacks of painted TV sets beside a desert road under a blue sky" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">02</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d3.webp"><img src="/work/photo/sm/d3.webp" alt="Sunbeams cutting across a mountain valley" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">03</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a2.webp"><img src="/work/photo/sm/a2.webp" alt="Black-and-white film portrait of a woman with braids holding a camera, leaning on a stone doorway" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">04</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d2.webp"><img src="/work/photo/sm/d2.webp" alt="Legs dangling over a rooftop edge above a downtown skyline at dusk" width="1707" height="2560" loading="lazy" decoding="async"><span class="cap mono"><span class="n">05</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a3.webp"><img src="/work/photo/sm/a3.webp" alt="Film photo of mountain ridges rising through low clouds at dusk" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">06</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d4.webp"><img src="/work/photo/sm/d4.webp" alt="Close portrait of a woman with hoop earrings in warm low light, hand at her chin" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">07</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a4.webp"><img src="/work/photo/sm/a4.webp" alt="Film photo of a man in a white rash guard in profile on a rocky shore, a green island behind him" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">08</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d5.webp"><img src="/work/photo/sm/d5.webp" alt="Red and orange sunset clouds over the ocean" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">09</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a5.webp"><img src="/work/photo/sm/a5.webp" alt="Black-and-white film photo of a concrete building with crisscrossing open stairways" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">10</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/d6.webp"><img src="/work/photo/sm/d6.webp" alt="Man with a mustache in a plaid shirt on a bridge above rail yards" width="1920" height="1280" loading="lazy" decoding="async"><span class="cap mono"><span class="n">11</span></span></a>
+          <a class="tile tile-photo" href="/work/photo/a6.webp"><img src="/work/photo/sm/a6.webp" alt="Film photo of Joshua trees and boulders in the desert" width="1920" height="1892" loading="lazy" decoding="async"><span class="cap mono"><span class="n">12</span></span></a>
         </div>
       </section>
 
@@ -2015,7 +2053,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><polyline points="9,4 17,12 9,20" /></svg>
         </button>
       </div>
-      <p class="lb-cap" id="lb-cap"></p>
     </div>
 
     <script>
@@ -2024,6 +2061,18 @@
 
         document.querySelectorAll('[data-yr]').forEach(function (n) {
           n.textContent = new Date().getFullYear();
+        });
+
+        /* ---------- scroll cue: only while you're at the top ---------- */
+
+        var cue = document.querySelector('.cue');
+        function cueCheck() { cue.classList.toggle('gone', window.scrollY > 40); }
+        window.addEventListener('scroll', cueCheck, { passive: true });
+        cueCheck();
+        cue.addEventListener('click', function (e) {
+          e.preventDefault();
+          var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.getElementById('design').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
         });
 
         /* ---------- fade tiles in as they load ---------- */
@@ -2041,7 +2090,6 @@
 
         var lb = document.getElementById('lb');
         var lbImg = document.getElementById('lb-img');
-        var lbCap = document.getElementById('lb-cap');
         var lbCount = document.getElementById('lb-count');
         var items = [];
         var at = 0;
@@ -2067,13 +2115,6 @@
             lbImg.alt = img.alt;
             lbImg.classList.remove('swap');
           });
-          var kind = t.dataset.kind;
-          var title = t.dataset.title;
-          lbCap.innerHTML = '';
-          var s = document.createElement('strong');
-          s.innerHTML = title;
-          lbCap.appendChild(s);
-          if (kind && kind !== s.textContent) lbCap.appendChild(document.createTextNode(' — ' + kind));
           lbCount.textContent = pad(at + 1) + ' / ' + pad(items.length);
           preload(at + 1);
           preload(at - 1);
